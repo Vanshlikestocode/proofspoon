@@ -13,7 +13,7 @@ const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*";
 const QTY = /(?:^|[^\d.,/])((?:\d+\s?[x×]\s?)?\d+(?:[.,]\d+)?)\s?(kg|g|ml|cl|l|litres?|liters?|grams?|kilograms?|millilitres?)\b(?!\s*(?:\/|per|of (?:fruit|sugar|protein|fat|salt|fibre|prepared)))/gi;
 
 /** A line plus the one under it, for anything that may wrap. */
-const withNext = (all: Line[], l: Line) => {
+export const withNext = (all: Line[], l: Line) => {
   const n = all.find((o) => o.page === l.page && o.angle === l.angle && o.vBase > l.vBase + 0.3 * l.size && o.vBase < l.vBase + 2 * l.size && Math.min(o.uEnd, l.uEnd) > Math.max(o.u, l.u));
   return n ? `${l.text} ${n.text}` : l.text;
 };
@@ -61,6 +61,7 @@ export function particulars(label: Label, lists: Flow[], pack: Pack): Finding[] 
   }
 
   // Ingredients
+  if (lists.some((f) => f.headless)) out.push({ check: "part-ingredients", status: "problem", rule: "ingredients", title: "The ingredients list has no heading", detail: "It must be headed by the word \u201cingredients\u201d. We checked the text that looks like the list.", page: lists[0].page, box: boxOf(lists[0], 0, lists[0].text.length) });
   if (!lists.length) {
     const any = L.find((l) => /ingredients?/i.test(l.text) && !/see ingredients/i.test(l.text));
     if (any) out.push({ check: "part-ingredients", status: "unknown", rule: "ingredients", title: "Couldn't read the ingredients list", detail: "There is an ingredients heading, but the list after it couldn't be followed. No allergen check has been done.", ...at(any) });
@@ -122,7 +123,7 @@ export function particulars(label: Label, lists: Flow[], pack: Pack): Finding[] 
 }
 
 const FLAVOUR = /^(vanilla|mint|peppermint|garlic|chill?i(es)?|herbs?|spices?|salt(ed)?|pepper|black|sea|rosemary|thyme|basil|sage|parsley|coriander|cumin|cinnamon|nutmeg|cardamom|saffron|smoked|paprika|ginger|lemon|lime|rose|mustard|curry)$/i;
-const NOT_FOOD = new Set("with and the of in a our from style home made homemade handmade classic traditional luxury original fine finest old recipe mini large small free range slow cooked roasted toasted smoked spiced spicy hot sweet crunchy crispy creamy smooth rich golden fresh organic artisan british scottish welsh english cornish yorkshire soup sauce pie jam chutney relish bar bars cake cakes biscuit biscuits cookie cookies bread loaf crackers pasta granola muesli dip pesto curry stew ready meal meals snack bites balls brittle fudge toffee truffles spread paste pickle marmalade jelly curd cordial juice drink salad slaw wrap quiche tart flapjack flapjacks shortbread brownie brownies mix seasoning rub dressing marinade butter cream white dark red green black brown".split(" "));
+const NOT_FOOD = new Set("barbecue bbq style flavour flavoured bowl pot loaf pasty noodle noodles burger burgers bake roll rolls tea share with and the of in a our from style home made homemade handmade classic traditional luxury original fine finest old recipe mini large small free range slow cooked roasted toasted smoked spiced spicy hot sweet crunchy crispy creamy smooth rich golden fresh organic artisan british scottish welsh english cornish yorkshire soup sauce pie jam chutney relish bar bars cake cakes biscuit biscuits cookie cookies bread loaf crackers pasta granola muesli dip pesto curry stew ready meal meals snack bites balls brittle fudge toffee truffles spread paste pickle marmalade jelly curd cordial juice drink salad slaw wrap quiche tart flapjack flapjacks shortbread brownie brownies mix seasoning rub dressing marinade butter cream white dark red green black brown".split(" "));
 const KEEP = new Set(["butter", "cream", "curd"]);
 
 export function quid(label: Label, lists: Flow[], pack: Pack): Finding[] {

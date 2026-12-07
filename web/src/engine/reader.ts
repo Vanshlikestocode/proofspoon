@@ -92,7 +92,9 @@ export function readPdf(m: WrappedPdfiumModule, bytes: Uint8Array, pictureDpi = 
       const code = m.FPDFText_IsHyphen(text, j) === 1 ? 0x2d : m.FPDFText_GetUnicode(text, j);
       const s = code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : "";
       if (m.FPDFText_HasUnicodeMapError(text, j) === 1 || code === 0 || code === 0xfffd || (code >= 0xe000 && code <= 0xf8ff)) { badUnicode++; chars.push(null); continue; }
-      if (!s.trim() || m.FPDFText_IsGenerated(text, j) === 1) { chars.push(null); continue; }
+      // PDFium invents spaces from its own guess at letter gaps, often wrongly. layout.ts measures gaps instead.
+      if (m.FPDFText_IsGenerated(text, j) === 1) continue;
+      if (!s.trim()) { chars.push(null); continue; }
       if (code === 0xad || (code >= 0x200b && code <= 0x200f) || code === 0xfeff) continue;
 
       if (!m.FPDFText_GetCharBox(text, j, tmp, tmp + 8, tmp + 16, tmp + 24)) continue;
@@ -119,6 +121,9 @@ export function readPdf(m: WrappedPdfiumModule, bytes: Uint8Array, pictureDpi = 
         f = { font, weight: m.FPDFText_GetFontWeight(text, j), italic: (flags & 64) !== 0, stroke: mode === 1 || mode === 2, invisible: mode === 3 || mode === 7 };
         fonts.set(obj, f);
       }
+      const along = (b: Box): [number, number] => angle === 0 ? [b.x, b.x + b.w] : angle === 90 ? [-(b.y + b.h), -b.y] : angle === 180 ? [-(b.x + b.w), -b.x] : [b.y, b.y + b.h];
+      let [a, aEnd] = along(box);
+      if (m.FPDFText_GetLooseCharBox(text, j, tmp)) [a, aEnd] = along(toBox(f32(0), f32(3), f32(2), f32(1)));
       const bold = /bold|black|heavy|semibd|demi/i.test(f.font);
       let color: [number, number, number] = [0, 0, 0], alpha = 255;
       if (m.FPDFText_GetFillColor(text, j, tmp, tmp + 4, tmp + 8, tmp + 12)) { color = [u32(0), u32(1), u32(2)]; alpha = u32(3); }
@@ -131,7 +136,7 @@ export function readPdf(m: WrappedPdfiumModule, bytes: Uint8Array, pictureDpi = 
         : angle === 180 ? [-(box.x + box.w), -box.x, -(box.y + box.h), -oy]
         : [box.y, box.y + box.h, -(box.x + box.w), -ox];
       for (const c of s.normalize("NFKC"))
-        chars.push({ c, box, u, uEnd, vTop, vBase, size, font: f.font, weight: Math.max(f.weight, bold ? 700 : 0), italic: f.italic || /ital|obli/i.test(f.font), color, stroke: f.stroke, angle });
+        chars.push({ c, box, a, aEnd, u, uEnd, vTop, vBase, size, font: f.font, weight: Math.max(f.weight, bold ? 700 : 0), italic: f.italic || /ital|obli/i.test(f.font), color, stroke: f.stroke, angle });
     }
 
     const images: Box[] = [];
@@ -186,12 +191,11 @@ export function readPdf(m: WrappedPdfiumModule, bytes: Uint8Array, pictureDpi = 
   }
 }
 
-/** Drops characters that leave no mark on the drawn page: covered, or the same colour as what's behind them. */
+/** Drops words that leave no mark on the drawn page: covered, or the same colour as what's behind them. */
 function hideUnseen(raw: RawPage, pic: Picture) {
   const s = pic.width / raw.width;
-  for (let i = 0; i < raw.chars.length; i++) {
-    const ch = raw.chars[i];
-    if (!ch || ch.box.w < 0.15 || ch.box.h < 0.15) continue;
+  const unseen = raw.chars.map((ch) => {
+    if (!ch) return false;
     const x0 = Math.max(0, Math.floor(ch.box.x * s) - 1), x1 = Math.min(pic.width - 1, Math.ceil((ch.box.x + ch.box.w) * s) + 1);
     const y0 = Math.max(0, Math.floor(ch.box.y * s) - 1), y1 = Math.min(pic.height - 1, Math.ceil((ch.box.y + ch.box.h) * s) + 1);
     const lo = [255, 255, 255], hi = [0, 0, 0];
@@ -200,10 +204,17 @@ function hideUnseen(raw: RawPage, pic: Picture) {
       if (v < lo[k]) lo[k] = v;
       if (v > hi[k]) hi[k] = v;
     }
-    if (Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) < 24) {
-      raw.hidden.push(ch.c);
-      raw.hiddenBox ??= ch.box;
-      raw.chars[i] = null;
+    return Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) < 24;
+  });
+  // Judge word by word: one odd letter box (a ligature, say) mustn't knock a hole in a visible word.
+  for (let i = 0; i < raw.chars.length; ) {
+    let j = i;
+    while (j < raw.chars.length && raw.chars[j]) j++;
+    if (j > i && unseen.slice(i, j).filter(Boolean).length > 0.6 * (j - i)) for (let k = i; k < j; k++) {
+      raw.hidden.push(raw.chars[k]!.c);
+      raw.hiddenBox ??= raw.chars[k]!.box;
+      raw.chars[k] = null;
     }
+    i = j + 1;
   }
 }

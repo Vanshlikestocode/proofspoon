@@ -30,13 +30,14 @@ async function ocr(pic: Picture, page: number, widthMm: number): Promise<OcrWord
 }
 
 const norm = (s = "") => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9%]+/g, " ").trim();
+const stems = (s: string) => s.replace(/ies$|y$|s$/, "");
 const NAMED = /^(allergen-(emphasis|reference|missing)|quid)$/;
 const points = (f: Finding, x: Fault) => {
   if (!(f.check === x.check || x.alsoAccept?.includes(f.check) || (f.check === "allergen-unknown" && x.check.startsWith("allergen-") && f.status === "unknown"))) return false;
   if (!NAMED.test(x.check) || !norm(x.target)) return true;
   if (f.check === "allergen-emphasis" && /don't stand out/.test(f.title)) return true;
   const t = norm(x.target), g = norm(f.target);
-  return (g.length > 2 && (t.includes(g) || g.includes(t))) || t.split(" ").some((w) => w.length > 3 && g.split(" ").some((y) => y.replace(/s$/, "") === w.replace(/s$/, "")));
+  return (g.length > 2 && (t.includes(g) || g.includes(t))) || stems(t) === stems(g) || t.split(" ").some((w) => w.length > 3 && g.split(" ").some((y) => y.replace(/ies$|y$|s$/, "") === w.replace(/ies$|y$|s$/, "")));
 };
 
 const by: Record<string, { n: number; caught: number; couldnt: number; silent: number }> = {};

@@ -6,6 +6,8 @@ export interface Char {
   box: Box;
   /** Position in reading space: u runs along the line, v runs down the page when the text is upright. */
   u: number; uEnd: number; vTop: number; vBase: number;
+  /** Start and end of the letter's full width, side space included; used to find gaps between words. */
+  a: number; aEnd: number;
   size: number;
   font: string;
   weight: number;
@@ -31,7 +33,7 @@ export interface Shape { box: Box; segments: number; curved: boolean }
 
 export interface RawPage {
   width: number; height: number;
-  chars: (Char | null)[]; // null marks a break in the text stream
+  chars: (Char | null)[]; // null marks a printed space or a break in the text stream
   images: Box[];
   shapes: Shape[];
   annotations: number;

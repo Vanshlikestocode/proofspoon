@@ -40,7 +40,7 @@ function table(label: Label): Table | null {
     const t = flowOf([l]).text.replace(/^[\s\-–•*]+/, "");
     const key = NAMES.find(([, re]) => re.test(t))?.[0];
     if (!key || rows.some((r) => r.key === key)) continue;
-    const beside = (slack: number) => pool.filter((o) => o !== l && o.u > l.u && Math.abs(o.vBase - l.vBase) < slack * l.size && o.u - l.uEnd < 60 && /\d|trace|nil|<|negligible/i.test(o.text)).sort((a, b) => a.u - b.u);
+    const beside = (slack: number) => pool.filter((o) => o !== l && o.u > l.u && Math.abs(o.vBase - l.vBase) < slack * l.size && o.u - l.uEnd < 110 && /\d|trace|nil|<|negligible/i.test(o.text)).sort((a, b) => a.u - b.u);
     // A label wrapped onto two lines has its value centred between them.
     const same = beside(0.6).length ? beside(0.6) : /\d/.test(t) ? [] : beside(1.1);
     if (!same.length && !/\d/.test(t)) continue;
@@ -58,7 +58,7 @@ function table(label: Label): Table | null {
   }
   if (rows.length < 3) return null;
   const top = rows[0].lines[0];
-  const heads = pool.filter((l) => l.vBase <= top.vBase + 0.3 && top.vBase - l.vBase < 6 * top.size && /per|100|typical|nutrition|values|serving|portion|g\b/i.test(l.text) && Math.abs(l.u - top.u) < 80);
+  const heads = pool.filter((l) => l.vBase <= top.vBase + 0.3 && top.vBase - l.vBase < 6 * top.size && /\bper\b|100\s?(g|ml)|typical|nutrition|values|serving|portion/i.test(l.text) && Math.abs(l.u - top.u) < 140);
   heads.forEach((h) => lines.add(h));
   return { rows, lines, head: heads.map((h) => h.text).join(" "), page: anchor.page };
 }

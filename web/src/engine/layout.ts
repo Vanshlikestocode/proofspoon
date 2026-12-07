@@ -8,19 +8,29 @@ const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y <
 
 function wordsOf(page: RawPage, p: number): Word[] {
   const out: Word[] = [];
-  let cur: Char[] = [];
-  const flush = () => {
-    if (!cur.length) return;
+  const emit = (cur: Char[]) => {
     const size = median(cur.map((c) => c.size));
     out.push({ text: cur.map((c) => c.c).join(""), chars: cur, page: p, box: union(cur.map((c) => c.box)), u: cur[0].u, uEnd: cur[cur.length - 1].uEnd, vBase: median(cur.map((c) => c.vBase)), size, angle: cur[0].angle, ocr: false });
-    cur = [];
   };
-  // PDFium marks spaces, even ones a file leaves out, so only a column-sized gap splits a word here.
+  // First into unbroken runs on one baseline, then split each run where a gap is wide for that run, so spaced-out capitals stay whole.
+  let run: Char[] = [];
+  const flush = () => {
+    if (!run.length) return;
+    const gap = (k: number) => (run[k].a - run[k - 1].aEnd) / run[k].size;
+    const usual = run.length > 4 ? Math.max(0, median(run.slice(1).map((_, k) => gap(k + 1)))) : 0;
+    let cur = [run[0]];
+    for (let k = 1; k < run.length; k++) {
+      if (gap(k) > usual + 0.15) { emit(cur); cur = []; }
+      cur.push(run[k]);
+    }
+    emit(cur);
+    run = [];
+  };
   for (const ch of page.chars) {
     if (!ch) { flush(); continue; }
-    const last = cur[cur.length - 1];
-    if (last && (last.angle !== ch.angle || Math.abs(last.vBase - ch.vBase) > 0.35 * Math.max(last.size, ch.size) || ch.u - last.uEnd > 0.6 * ch.size || ch.u < last.u - 0.3 * ch.size)) flush();
-    cur.push(ch);
+    const last = run[run.length - 1];
+    if (last && (last.angle !== ch.angle || Math.abs(last.vBase - ch.vBase) > 0.35 * Math.max(last.size, ch.size) || ch.a - last.aEnd > 2 * ch.size || ch.a < last.a - 0.3 * ch.size)) flush();
+    run.push(ch);
   }
   flush();
   return out;
@@ -40,6 +50,7 @@ function linesOf(words: Word[]): Line[] {
       if (row) row.push(w); else rows.push([w]);
     }
     for (const row of rows) {
+      const late: Word[] = [];
       row.sort((a, b) => a.u - b.u);
       let cur: Word[] = [];
       const flush = () => {
@@ -49,14 +60,17 @@ function linesOf(words: Word[]): Line[] {
       };
       for (const w of row) {
         const last = cur[cur.length - 1];
-        if (last && w.u - last.uEnd > 1.1 * Math.max(last.size, w.size)) flush();
+        // Two pieces of text printed over each other: keep them apart.
+        if (last && last.uEnd - w.u > 0.5 * w.size && w.uEnd > w.u) { late.push(w); continue; }
+        if (last && w.u - last.uEnd > 1.1 * Math.min(last.size, w.size)) flush();
         // A bracket or comma set in its own font is still part of the word it touches.
-        if (cur.length && w.u - cur[cur.length - 1].uEnd < 0.08 * w.size) {
+        if (cur.length && w.chars[0].a - cur[cur.length - 1].chars.at(-1)!.aEnd < 0.08 * w.size) {
           const l = cur.pop()!;
           cur.push({ ...l, text: l.text + w.text, chars: [...l.chars, ...w.chars], box: union([l.box, w.box]), uEnd: w.uEnd, ocr: l.ocr || w.ocr });
         } else cur.push(w);
       }
       flush();
+      if (late.length && late.length < row.length) rows.push(late);
     }
   }
   return out.sort((a, b) => a.page - b.page || a.angle - b.angle || a.vBase - b.vBase || a.u - b.u);
@@ -87,14 +101,14 @@ export function buildLabel(pages: RawPage[], ocr: OcrWord[] | null): Label {
     // Not on a picture, shape or note: OCR is re-reading live text it misplaced.
     added++;
     const { box } = o, size = box.h * 1.3;
-    const chars: Char[] = [...o.text].map((c, k, a) => ({ c, box, u: box.x + (box.w * k) / a.length, uEnd: box.x + (box.w * (k + 1)) / a.length, vTop: box.y, vBase: box.y + box.h, size, font: "ocr", weight: 400, italic: false, color: [0, 0, 0], stroke: false, angle: 0 }));
+    const chars: Char[] = [...o.text].map((c, k, a) => ({ c, box, a: box.x + (box.w * k) / a.length, aEnd: box.x + (box.w * (k + 1)) / a.length, u: box.x + (box.w * k) / a.length, uEnd: box.x + (box.w * (k + 1)) / a.length, vTop: box.y, vBase: box.y + box.h, size, font: "ocr", weight: 400, italic: false, color: [0, 0, 0], stroke: false, angle: 0 }));
     words.push({ text: o.text, chars, page: o.page, box, u: box.x, uEnd: box.x + box.w, vBase: box.y + box.h, size, angle: 0, ocr: true });
   }
   return { pages, lines: linesOf(words), unread: { needed: reasons.length > 0, ran: ocr !== null, words: added, reason: reasons.join(" and ") } };
 }
 
 /** A run of text with each letter still tied to the artwork. Text and chars have equal length; gaps are null. */
-export interface Flow { text: string; chars: (Char | null)[]; lines: Line[]; page: number; ocr: boolean }
+export interface Flow { text: string; chars: (Char | null)[]; lines: Line[]; page: number; ocr: boolean; headless?: boolean }
 
 export function flowOf(lines: Line[]): Flow {
   let text = "";
@@ -135,16 +149,17 @@ export function ingredientLists(label: Label): Flow[] {
     if (used.has(head)) continue;
     const at = head.text.search(/\bingredients?\b/i);
     if (at < 0 || /\b(see|in|of|our|the|finest|quality|local|natural|allergenic|with|from|these|using|best|all)\s+(the\s+)?(\w+\s+)?ingredients?\b/i.test(head.text) && !/ingredients?\s*:/i.test(head.text)) continue;
+    if (/\bingredients?\s+(in|that|which|shown|highlighted|marked|listed|are|from|with|printed|set|we)\b/i.test(head.text)) continue;
     const alone = /^\W*(\w+\s+){0,3}ingredients?\W*$/i.test(head.text);
     if (!alone && at > 25) continue;
     const taken: Line[] = [head];
     let left = head.box && head.u, right = head.uEnd, last = head;
-    const below = label.lines.filter((l) => l.page === head.page && l.angle === head.angle && l.vBase > head.vBase + 0.3 * head.size).sort((a, b) => a.vBase - b.vBase || a.u - b.u);
+    const below = label.lines.filter((l) => l.page === head.page && l.angle === head.angle && l.vBase > head.vBase + 0.3 * head.size).sort((a, b) => Math.round((a.vBase - b.vBase) * 3) || a.u - b.u);
     for (const l of below) {
       const gap = l.vBase - last.vBase;
       if (l !== last && Math.abs(gap) < 0.3 * last.size) {
         // Same row: a wide gap split it. Take it only if it is inside the column already seen.
-        if (l.u >= left - 0.5 && l.uEnd <= right + 0.5 && taken.length > 2 && !STOP.test(l.text)) { taken.push(l); }
+        if (l.u >= left - 0.5 && l.uEnd <= right + 0.5 && taken.length > 1 && !STOP.test(l.text)) { taken.push(l); }
         continue;
       }
       if (gap > (taken.length === 1 ? 3 : 2.3) * Math.max(last.size, l.size)) { if (Math.min(l.uEnd, right) - Math.max(l.u, left) > 0) break; else continue; }
@@ -155,6 +170,21 @@ export function ingredientLists(label: Label): Flow[] {
       taken.push(l); last = l;
       left = Math.min(left, l.u); right = Math.max(right, l.uEnd);
     }
+    // Justified type can leave a wide gap after the heading itself.
+    taken.splice(1, 0, ...label.lines.filter((l) => l !== head && l.page === head.page && l.angle === head.angle && Math.abs(l.vBase - head.vBase) < 0.3 * head.size && l.u > head.uEnd && l.uEnd <= right + 0.5 && taken.length > 1).sort((a, b) => a.u - b.u));
+    // A list that stops mid-sentence may carry on at the top of the next column.
+    for (let col = 0; col < 2 && !/[.]\s*$/.test(taken[taken.length - 1].text); col++) {
+      const top = label.lines.filter((l) => !taken.includes(l) && l.page === head.page && l.angle === head.angle && l.u > right && l.u - right < 12 * head.size && Math.abs(l.vBase - head.vBase) < 1.6 * head.size && Math.abs(l.size - last.size) < 0.1 * last.size).sort((a, b) => a.vBase - b.vBase || a.u - b.u)[0];
+      if (!top || STOP.test(top.text) || !/,/.test(top.text)) break;
+      let end = top;
+      taken.push(top); left = top.u; right = top.uEnd;
+      for (const l of label.lines.filter((x) => x.page === top.page && x.angle === top.angle && x.vBase > top.vBase + 0.3 * top.size).sort((a, b) => a.vBase - b.vBase)) {
+        if (Math.min(l.uEnd, right) - Math.max(l.u, left) <= 0 || l.u < top.u - 1) continue;
+        if (l.vBase - end.vBase > 2.3 * end.size || STOP.test(l.text)) break;
+        taken.push(l); end = l; right = Math.max(right, l.uEnd);
+      }
+      last = end;
+    }
     let flow = flowOf(taken);
     const start = flow.text.search(/\bingredients?\b/i);
     const skip = flow.text.slice(start).match(/^ingredients?\s*[:.\-–]?\s*/i)![0].length + start;
@@ -164,7 +194,21 @@ export function ingredientLists(label: Label): Flow[] {
     taken.forEach((l) => used.add(l));
     if (flow.text.trim().length > 2) lists.push(flow);
   }
+  if (!lists.length) lists.push(...headless(label));
   return lists;
+}
+
+/** Comma-heavy text with several food words reads like an ingredients list that has lost its heading. */
+function headless(label: Label): Flow[] {
+  const blocks: Line[][] = [];
+  for (const l of label.lines) {
+    const b = blocks.find((x) => { const e = x[x.length - 1]; return e.page === l.page && e.angle === l.angle && l.vBase - e.vBase > 0.3 * e.size && l.vBase - e.vBase < 2 * e.size && Math.abs(l.size - e.size) < 0.15 * e.size && Math.min(l.uEnd, e.uEnd) > Math.max(l.u, e.u); });
+    if (b && !STOP.test(l.text)) b.push(l); else blocks.push([l]);
+  }
+  return blocks.map((b) => flowOf(b)).filter((f) => {
+    const commas = (f.text.match(/,/g) ?? []).length;
+    return commas >= 4 && f.text.length / commas < 30 && !/\d\s*k(j|cal)\b|[A-Z]{1,2}\d{1,2}[A-Z]? \d[A-Z]{2}|ingredients in/i.test(f.text) && !STOP.test(f.text);
+  }).map((f) => ({ ...f, headless: true }));
 }
 
 /** Height of the lowercase letters in a line, in mm. null when it can't be measured. */

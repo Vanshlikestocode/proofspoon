@@ -1,5 +1,6 @@
 import { findAllergens, LABELS, NOT_TO_EMPHASISE, unknownIngredients, type Allergen, type Hit } from "./allergens";
 import { boxOf, flowOf, type Flow } from "./layout";
+import { withNext } from "./checks-label";
 import type { Char, Finding, Label, Shape } from "./types";
 
 type Look = "yes" | "no" | "unsure";
@@ -63,7 +64,8 @@ export function scopeOf(text: string, from: number, to: number): { from: number;
   let a = from, b = to, depth = 0;
   while (a > 0 && !/[,;:()[\]]/.test(text[a - 1])) a--;
   while (b < text.length && !/[,;:()[\].]/.test(text[b])) b++;
-  if (/[([]/.test(text[b] ?? "")) { do { if (/[([]/.test(text[b])) depth++; if (/[)\]]/.test(text[b])) depth--; b++; } while (b < text.length && depth > 0); }
+  // "Nuts (14%) (almonds, cashews)": take every bracket in a row.
+  while (/^\s*[([]/.test(text.slice(b))) { do { if (/[([]/.test(text[b])) depth++; if (/[)\]]/.test(text[b] ?? "")) depth--; b++; } while (b < text.length && (depth > 0 || text[b - 1] === " ")); }
   let open = a - 1; depth = 0;
   while (open >= 0) { if (/[)\]]/.test(text[open])) depth++; if (/[([]/.test(text[open])) { if (depth === 0) break; depth--; } open--; }
   let p = open;
@@ -77,7 +79,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export function allergenChecks(label: Label, lists: Flow[], foodName: string, pictured: string[]): Finding[] {
   const out: Finding[] = [];
-  const anyInLists = new Set<Allergen>();
+  const anyInLists = new Set<Allergen>(), namedInLists = new Set<Allergen>();
 
   for (const f of lists) {
     const hits = findAllergens(f.text);
@@ -89,9 +91,10 @@ export function allergenChecks(label: Label, lists: Flow[], foodName: string, pi
     for (const h of hits) {
       anyInLists.add(h.term.allergen);
       if (h.term.kind === "name") {
+        namedInLists.add(h.term.allergen);
         const s = scopeOf(f.text, h.from, h.to);
         // "butter (milk)": the bracket carries the allergen, so "butter" itself needn't stand out.
-        if (/^(butter|cream|yog|cheese)/i.test(h.text) && hits.some((o) => /^milk/i.test(o.text) && o.from >= s.from && o.to <= s.to)) continue;
+        if (/^(butter|cream|yog|cheese|celeriac)/i.test(h.text) && hits.some((o) => /^(milk|celery)/i.test(o.text) && o.from >= s.from && o.to <= s.to)) continue;
         const l = look.look(h.from, h.to);
         if (l === "no") out.push({ check: "allergen-emphasis", status: "problem", rule: "emphasis", title: `${q(h.text)} isn't emphasised`, detail: `${cap(LABELS[h.term.allergen])} must stand out from the rest of the ingredients every time. This one looks the same as the words around it.`, target: h.text, ...find(f, h) });
         if (l === "unsure" && look.noise <= 0.3) out.push({ check: "allergen-emphasis", status: "unknown", rule: "emphasis", title: `Couldn't tell if ${q(h.text)} is emphasised`, detail: f.ocr ? "This text is part of a picture or outlined shapes, so its style can't be measured. Check that it stands out." : "It looks only slightly different from the rest of the list. Check that a shopper would notice.", target: h.text, ...find(f, h) });
@@ -100,10 +103,11 @@ export function allergenChecks(label: Label, lists: Flow[], foodName: string, pi
       if (h.term.kind === "hidden") {
         const s = scopeOf(f.text, h.from, h.to);
         const named = hits.some((o) => o.term.kind === "name" && o.term.allergen === h.term.allergen && o.from >= s.from && o.to <= s.to && !(o.from < h.to && o.to > h.from && o.to - o.from >= h.to - h.from));
-        const parentNames = findAllergens(s.parent).some((o) => o.term.kind === "name" && o.term.allergen === h.term.allergen && s.parent.replace(/\s*\d+([.,]\d+)?\s*%/, "").trim().length <= o.text.length + 2);
+        const parentNames = findAllergens(s.parent).some((o) => o.term.kind === "name" && o.term.allergen === h.term.allergen && (/fish|crustaceans|molluscs/.test(h.term.allergen) || s.parent.replace(/\s*\d+([.,]\d+)?\s*%/, "").trim().length <= o.text.length + 2));
         // Flour-based foods often list their own ingredients in the bracket; that bracket was searched above.
         if (named || parentNames) continue;
-        const bracketed = /[([]/.test(f.text.slice(h.to, s.to));
+        if (hits.some((o) => o !== h && o.term.kind === "hidden" && o.term.allergen === h.term.allergen && o.from >= h.to && o.to <= s.to)) continue; // reported on the inner ingredient
+        const bracketed = /[([][^)\]]*[a-z]{3}/i.test(f.text.slice(h.to, s.to));
         const generic = h.term.allergen === "gluten" && bracketed;
         out.push({ check: "allergen-reference", status: generic ? "unknown" : "problem", rule: h.term.rule,
           title: generic ? `Couldn't tell which cereal is in ${q(h.text)}` : `${q(h.text)} doesn't say ${h.term.allergen === "gluten" ? "which cereal it contains" : h.term.allergen === "nuts" ? "which nut" : h.term.say}`,
@@ -133,20 +137,26 @@ export function allergenChecks(label: Label, lists: Flow[], foodName: string, pi
     blocks.forEach((b, i) => {
       if (skip.test(context(i))) return;
       for (const h of findAllergens(b.text)) {
-        if (h.term.kind === "maybe" || anyInLists.has(h.term.allergen) || told.has(h.term.allergen)) continue;
-        if (h.term.kind === "hidden" && h.term.allergen === "gluten" && !/bread|pasta|biscuit|cake|pastry|noodle|couscous|semolina/i.test(h.text)) continue;
+        if (h.term.kind === "maybe" || told.has(h.term.allergen) || /^dairy$/i.test(h.text)) continue;
+        if ((h.term.kind === "name" ? namedInLists : anyInLists).has(h.term.allergen)) continue;
         told.add(h.term.allergen);
-        // A word in the food name or large type is a claim about the food; small print may be a serving idea.
-        out.push({ check: "allergen-missing", status: "problem", rule: "emphasis", title: `The label mentions ${q(h.text)} but the ingredients don't list ${LABELS[h.term.allergen]}`, detail: "If it's in the food, add it to the ingredients and emphasise it. If it's only a serving idea, make that clear.", target: h.text, ...find(b, h) });
+        // A plain allergen name is a claim about the food. "Cake" or "curd" in small print may be a serving idea.
+        const sure = h.term.kind === "name" && !b.ocr;
+        out.push({ check: "allergen-missing", status: sure ? "problem" : "unknown", rule: "emphasis", title: `The label mentions ${q(h.text)} but the ingredients don't list ${LABELS[h.term.allergen]}`, detail: "If it's in the food, add it to the ingredients and emphasise it. If it's only a serving idea, make that clear.", target: h.text, ...find(b, h) });
       }
     });
     for (const s of [foodName, ...pictured]) for (const h of findAllergens(s)) {
-      if (h.term.kind === "maybe" || anyInLists.has(h.term.allergen) || told.has(h.term.allergen)) continue;
+      if (h.term.kind === "maybe" || (h.term.kind === "name" ? namedInLists : anyInLists).has(h.term.allergen) || out.some((o) => o.check === "allergen-missing" && o.status === "problem" && o.target?.toLowerCase() === h.text.toLowerCase())) continue;
       told.add(h.term.allergen);
-      out.push({ check: "allergen-missing", status: "problem", rule: "emphasis", title: `You named ${q(h.text)} but the ingredients don't list ${LABELS[h.term.allergen]}`, detail: "If it's in the food, add it to the ingredients and emphasise it.", target: h.text });
+      out.push({ check: "allergen-missing", status: h.term.kind === "hidden" && h.term.allergen === "gluten" ? "unknown" : "problem", rule: "emphasis", title: `You named ${q(h.text)} but the ingredients don't list ${LABELS[h.term.allergen]}`, detail: "If it's in the food, add it to the ingredients and emphasise it.", target: h.text });
     }
   }
 
+
+  if (!lists.length) {
+    const seen = [...new Set(label.lines.flatMap((l) => findAllergens(flowOf([l]).text)).filter((h) => h.term.kind !== "maybe").map((h) => h.text.toLowerCase()))];
+    out.push({ check: "allergen-unknown", status: "unknown", rule: "emphasis", title: "Allergens weren't checked", detail: `No ingredients list could be read.${seen.length ? ` These allergen words appear on the label: ${seen.join(", ")}.` : ""} Check them yourself.`, target: seen.join(", ") });
+  }
 
   for (const l of label.lines) {
     const f = flowOf([l]);
@@ -160,8 +170,8 @@ export function allergenChecks(label: Label, lists: Flow[], foodName: string, pi
   const listHits = lists.flatMap((f) => findAllergens(f.text).map((h) => ({ h, f })));
   const claim = (re: RegExp, bad: (h: Hit) => boolean, what: string, ruleId: string) => {
     for (const l of label.lines) {
-      const m = l.text.match(re);
-      if (!m || listed.has(l) || /not (suitable )?(for )?|isn't|unless/i.test(l.text.slice(0, m.index))) continue;
+      const m = withNext(label.lines, l).match(re);
+      if (!m || m.index! >= l.text.length || listed.has(l) || /not (suitable )?(for )?|isn't|unless/i.test(l.text.slice(0, m.index))) continue;
       const clash = listHits.filter(({ h }) => h.term.kind !== "maybe" && bad(h));
       const f = flowOf([l]);
       if (clash.length) out.push({ check: "allergen-claim", status: "problem", rule: ruleId, title: `${q(m[0])} clashes with ${q(clash[0].h.text)}`, detail: `The label claims ${what}, but the ingredients include ${[...new Set(clash.map((c) => c.h.text.toLowerCase()))].join(", ")}.`, target: m[0], ...find(f, { from: 0, to: f.text.length }) });
