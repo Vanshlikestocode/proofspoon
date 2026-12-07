@@ -2,7 +2,7 @@ import type { WrappedPdfiumModule } from "@embedpdf/pdfium";
 import type { Box, Char, RawPage } from "./types";
 
 const MM = 25.4 / 72;
-export const LIMITS = { bytes: 40 * 1024 * 1024, pages: 12, chars: 60_000, objects: 60_000, pageMm: 3000 };
+export const LIMITS = { bytes: 40 * 1024 * 1024, pages: 12, chars: 60_000, objects: 60_000, pageMm: 3000, pixels: 60_000_000 };
 
 export class PdfProblem extends Error {}
 
@@ -164,13 +164,18 @@ export function readPdf(m: WrappedPdfiumModule, bytes: Uint8Array, pictureDpi = 
         const segments = m.FPDFPath_CountSegments(o);
         let curved = false;
         for (let q = 0; q < Math.min(segments, 400) && !curved; q++) curved = m.FPDFPathSegment_GetType(m.FPDFPath_GetPathSegment(o, q)) === 1;
-        shapes.push({ box, segments, curved });
+        let fill: [number, number, number] | null = null, stroked = false;
+        if (m.FPDFPath_GetDrawMode(o, tmp, tmp + 4)) {
+          stroked = u32(1) !== 0;
+          if (u32(0) && m.FPDFPageObj_GetFillColor(o, tmp, tmp + 4, tmp + 8, tmp + 12) && u32(3) > 20) fill = [u32(0), u32(1), u32(2)];
+        }
+        shapes.push({ box, segments, curved, fill, stroked });
       }
     };
     walk((k) => m.FPDFPage_GetObject(page, k), m.FPDFPage_CountObjects(page), 0, null);
 
     // Cap the picture so a poster-sized page can't exhaust memory.
-    const scale = Math.min(pictureDpi / 72, 4200 / Math.max(wPt, hPt));
+    const scale = Math.min(pictureDpi / 72, 4200 / Math.max(wPt, hPt), Math.sqrt(LIMITS.pixels / m.FPDF_GetPageCount(doc) / (wPt * hPt)));
     const pw = Math.max(1, Math.round(wPt * scale)), ph = Math.max(1, Math.round(hPt * scale));
     const bmp = m.FPDFBitmap_Create(pw, ph, 0);
     if (!bmp) throw new PdfProblem("That page is too large to draw.");
@@ -209,12 +214,13 @@ function hideUnseen(raw: RawPage, pic: Picture) {
   // Judge word by word: one odd letter box (a ligature, say) mustn't knock a hole in a visible word.
   for (let i = 0; i < raw.chars.length; ) {
     let j = i;
-    while (j < raw.chars.length && raw.chars[j]) j++;
+    const next = (a: Char, b: Char) => a.angle === b.angle && Math.abs(a.vBase - b.vBase) < 0.35 * a.size && Math.abs(b.a - a.aEnd) < 0.15 * a.size;
+    while (j < raw.chars.length && raw.chars[j] && (j === i || next(raw.chars[j - 1]!, raw.chars[j]!))) j++;
     if (j > i && unseen.slice(i, j).filter(Boolean).length > 0.6 * (j - i)) for (let k = i; k < j; k++) {
       raw.hidden.push(raw.chars[k]!.c);
       raw.hiddenBox ??= raw.chars[k]!.box;
       raw.chars[k] = null;
     }
-    i = j + 1;
+    i = j === i || !raw.chars[j] ? j + 1 : j;
   }
 }

@@ -29,7 +29,8 @@ export interface Line {
   ocr: boolean;
 }
 
-export interface Shape { box: Box; segments: number; curved: boolean }
+/** fill is null when nothing is filled; undefined when not known. */
+export interface Shape { box: Box; segments: number; curved: boolean; fill?: [number, number, number] | null; stroked?: boolean }
 
 export interface RawPage {
   width: number; height: number;

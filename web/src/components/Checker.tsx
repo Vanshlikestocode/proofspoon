@@ -19,17 +19,21 @@ export function Checker() {
   const [over, setOver] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   const job = useRef(0);
+  const stop = useRef<AbortController>(null);
   const reading = state.at === "done" ? state.reading : null;
   useEffect(() => () => reading?.urls.forEach((u) => URL.revokeObjectURL(u)), [reading]);
 
   const run = useCallback(async (name: string, load: () => Promise<ArrayBuffer>, p: Pack) => {
     const mine = ++job.current;
+    stop.current?.abort();
+    const ctl = (stop.current = new AbortController());
     setPack(p);
     setState({ at: "busy", say: "Opening the file", name });
     top.current?.scrollIntoView({ block: "start" });
     try {
-      const r = await readLabel(await load(), (say) => mine === job.current && setState({ at: "busy", say, name }));
-      if (mine === job.current) setState({ at: "done", name, reading: r });
+      const r = await readLabel(await load(), (say) => mine === job.current && setState({ at: "busy", say, name }), ctl.signal);
+      if (mine !== job.current) r.urls.forEach((u) => URL.revokeObjectURL(u));
+      else setState({ at: "done", name, reading: r });
     } catch (e) {
       if (mine === job.current) setState({ at: "error", message: e instanceof Error ? e.message : "That file couldn't be read." });
     }
@@ -43,7 +47,7 @@ export function Checker() {
     const s = SAMPLES.find((x) => x.id === id)!;
     void run(`${s.title} sample`, async () => { const r = await fetch(`/samples/${id}.pdf`); if (!r.ok) throw new Error("The sample didn't load. Check your connection and try again."); return r.arrayBuffer(); }, s.pack);
   };
-  const reset = () => { job.current++; setPack({}); setState({ at: "start" }); };
+  const reset = () => { job.current++; stop.current?.abort(); setPack({}); setState({ at: "start" }); };
   const drop = {
     onDragOver: (e: React.DragEvent) => { e.preventDefault(); setOver(true); },
     onDragLeave: (e: React.DragEvent) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(false); },
@@ -105,7 +109,6 @@ function Result({ name, reading, pack, setPack, reset }: { name: string; reading
   // Editing the pack details renumbers findings, so let go of the open one.
   const edit = (p: Partial<Pack>) => { setActive(null); setPack({ ...pack, ...p }); };
   const pick = (i: number) => { setActive(i); requestAnimationFrame(() => document.getElementById(`finding-${i}`)?.scrollIntoView({ block: "nearest" })); };
-  const problems = report.findings.filter((f) => f.status === "problem").length;
 
   async function download() {
     const images = await Promise.all(reading.urls.map(async (u) => {
@@ -147,7 +150,7 @@ function Result({ name, reading, pack, setPack, reset }: { name: string; reading
               </div>
             );
           })}
-          <p className="mt-8 text-muted">{problems ? "For everything else: nothing" : "Nothing"}{NOTHING_FOUND.slice(7)}.</p>
+          <p className="mt-8 text-muted">{report.verdict === "problems" ? `For everything else: nothing${NOTHING_FOUND.slice(7)}.` : report.verdict === "unknown" ? "Some things weren't checked. A competent person must still review this label." : `${NOTHING_FOUND}.`}</p>
           <form id="pack" className="mt-10 scroll-mt-4 rounded-xl border border-line bg-surface p-5" onSubmit={(e) => e.preventDefault()}>
             <h2 className="text-xl">About this pack</h2>
             <p className="mt-1 text-muted">The more you fill in, the more gets checked.</p>

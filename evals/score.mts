@@ -33,7 +33,7 @@ const norm = (s = "") => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
 const stems = (s: string) => s.replace(/ies$|y$|s$/, "");
 const NAMED = /^(allergen-(emphasis|reference|missing)|quid)$/;
 const points = (f: Finding, x: Fault) => {
-  if (!(f.check === x.check || x.alsoAccept?.includes(f.check) || (f.check === "allergen-unknown" && x.check.startsWith("allergen-") && f.status === "unknown"))) return false;
+  if (!(f.check === x.check || x.alsoAccept?.includes(f.check) || (f.check === "allergen-unknown" && NAMED.test(x.check) && x.check.startsWith("allergen-") && f.status === "unknown"))) return false;
   if (!NAMED.test(x.check) || !norm(x.target)) return true;
   if (f.check === "allergen-emphasis" && /don't stand out/.test(f.title)) return true;
   const t = norm(x.target), g = norm(f.target);

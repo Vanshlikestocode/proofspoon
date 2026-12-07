@@ -108,16 +108,16 @@ export function buildLabel(pages: RawPage[], ocr: OcrWord[] | null): Label {
 }
 
 /** A run of text with each letter still tied to the artwork. Text and chars have equal length; gaps are null. */
-export interface Flow { text: string; chars: (Char | null)[]; lines: Line[]; page: number; ocr: boolean; headless?: boolean }
+export interface Flow { text: string; chars: (Char | null)[]; lines: Line[]; page: number; ocr: boolean; headless?: boolean; cut?: boolean }
 
-export function flowOf(lines: Line[]): Flow {
+export function flowOf(lines: Line[], listed = false): Flow {
   let text = "";
   const chars: (Char | null)[] = [];
   lines.forEach((l, li) => {
     if (li) {
       // "hazel-" / "nuts": mend words broken across lines.
       if (/\p{Ll}-$/u.test(text) && /^\p{Ll}/u.test(l.text)) { text = text.slice(0, -1); chars.pop(); }
-      else { text += " "; chars.push(null); }
+      else { text += listed ? ", " : " "; chars.push(...(listed ? [null, null] : [null])); }
     }
     l.words.forEach((w, wi) => {
       if (wi) { text += " "; chars.push(null); }
@@ -138,8 +138,19 @@ export function boxOf(flow: Flow, from: number, to: number): Box | undefined {
 /** Page (index) of a span, since a flow can in principle cross pages. */
 export function pageOf(flow: Flow): number { return flow.page; }
 
-const STOP = /^(allerg|for allerg|nutrition|typical (values|nutrition)|average values|energy\b|per 100|storage|store\b|keep\b|best before|use by|bbe\b|net\b|weight\b|may (also )?contain|contains:|suitable for|not suitable|produced|made (by|in|for|with love)|manufactured|packed|packaged|handmade|hand made|prepared by|distributed|serving|serves|directions|to serve|how to|cooking|refrigerat|once opened|after opening|consume|www\.|produce of|product of|country of origin|lot\b|batch|recycle|barcode|℗|e?\s?\d+\s?(g|kg|ml|l)\s*e?$|gluten.free|vegan\b|vegetarian)/i;
+const STOP = /^(allerg|for allerg|nutrition|typical (values|nutrition)|average values|per 100|storage|store\b|keep (refrig|cool|in|out|chilled|frozen)|best before|use by|bbe\b|net\b|may (also )?contain|contains:|suitable for|not suitable|made (by|in|for|with love)|manufactured|prepared by|distributed|directions|to serve|how to|refrigerat|once opened|after opening|consume|www\.|produce of|product of|country of origin|lot\b|recycle|barcode|℗|e?\s?\d+\s?(g|kg|ml|l)\s*e?$)/i;
+// These can also start a line of ingredients ("cooking bacon", "gluten-free oats"), so they don't end a list that stopped on a comma.
+const MAYBE_STOP = /^(energy\b|keep\b|weight\b|produced|packed|packaged|handmade|hand made|serving|serves|cooking|batch|gluten.free|vegan\b|vegetarian)/i;
+const OPEN = /(?:[,;&([/]|\b(?:and|or|with|from|of))\s*$/i;
+const stops = (text: string, before = "") => STOP.test(text) || (MAYBE_STOP.test(text) && (!/,\s*$/.test(before) || /^[^,]{0,30}:/.test(text)));
 const STOP_MID = /[.;]\s*(?=(allerg|for allerg|may (also )?contain|contains:|store\b|storage|keep\b|suitable for|not suitable|produced|made in|manufactured|packed|best before|use by|nutrition|once opened)\b)/i;
+
+/** Lists split by bullets, bars, slashes or dashes become comma lists of the same length. */
+const commas = (t: string) => {
+  let s = t.replace(/[•|●▪■◦∙]/g, ",");
+  for (const re of [/ \/ /g, / [-–—] /g]) if ((s.match(re) ?? []).length >= 2) s = s.replace(re, " , ");
+  return s;
+};
 
 /** Finds ingredients lists: the heading, then the lines that follow it in the same column. */
 export function ingredientLists(label: Label): Flow[] {
@@ -151,7 +162,7 @@ export function ingredientLists(label: Label): Flow[] {
     if (at < 0 || /\b(see|in|of|our|the|finest|quality|local|natural|allergenic|with|from|these|using|best|all)\s+(the\s+)?(\w+\s+)?ingredients?\b/i.test(head.text) && !/ingredients?\s*:/i.test(head.text)) continue;
     if (/\bingredients?\s+(in|that|which|shown|highlighted|marked|listed|are|from|with|printed|set|we)\b/i.test(head.text)) continue;
     const alone = /^\W*(\w+\s+){0,3}ingredients?\W*$/i.test(head.text);
-    if (!alone && at > 25) continue;
+    if (!alone && at > (/\bingredients?\s*:/i.test(head.text) ? 60 : 25)) continue;
     const taken: Line[] = [head];
     let left = head.box && head.u, right = head.uEnd, last = head;
     const below = label.lines.filter((l) => l.page === head.page && l.angle === head.angle && l.vBase > head.vBase + 0.3 * head.size).sort((a, b) => Math.round((a.vBase - b.vBase) * 3) || a.u - b.u);
@@ -159,13 +170,13 @@ export function ingredientLists(label: Label): Flow[] {
       const gap = l.vBase - last.vBase;
       if (l !== last && Math.abs(gap) < 0.3 * last.size) {
         // Same row: a wide gap split it. Take it only if it is inside the column already seen.
-        if (l.u >= left - 0.5 && l.uEnd <= right + 0.5 && taken.length > 1 && !STOP.test(l.text)) { taken.push(l); }
+        if (l.u >= left - 0.5 && l.uEnd <= right + 0.5 && taken.length > 1 && !stops(l.text, taken.at(-1)!.text)) { taken.push(l); }
         continue;
       }
       if (gap > (taken.length === 1 ? 3 : 2.3) * Math.max(last.size, l.size)) { if (Math.min(l.uEnd, right) - Math.max(l.u, left) > 0) break; else continue; }
       const over = Math.min(l.uEnd, right) - Math.max(l.u, left);
       if (over < 0.3 * Math.min(l.uEnd - l.u, right - left)) continue;
-      if (STOP.test(l.text)) break;
+      if (stops(l.text, last.text)) break;
       if (taken.length > 1 && (l.size > 1.5 * last.size || l.size < 0.62 * last.size)) break;
       taken.push(l); last = l;
       left = Math.min(left, l.u); right = Math.max(right, l.uEnd);
@@ -175,22 +186,25 @@ export function ingredientLists(label: Label): Flow[] {
     // A list that stops mid-sentence may carry on at the top of the next column.
     for (let col = 0; col < 2 && !/[.]\s*$/.test(taken[taken.length - 1].text); col++) {
       const top = label.lines.filter((l) => !taken.includes(l) && l.page === head.page && l.angle === head.angle && l.u > right && l.u - right < 12 * head.size && Math.abs(l.vBase - head.vBase) < 1.6 * head.size && Math.abs(l.size - last.size) < 0.1 * last.size).sort((a, b) => a.vBase - b.vBase || a.u - b.u)[0];
-      if (!top || STOP.test(top.text) || !/,/.test(top.text)) break;
+      if (!top || stops(top.text, taken.at(-1)!.text) || (!/,/.test(top.text) && !OPEN.test(taken.at(-1)!.text))) break;
       let end = top;
       taken.push(top); left = top.u; right = top.uEnd;
       for (const l of label.lines.filter((x) => x.page === top.page && x.angle === top.angle && x.vBase > top.vBase + 0.3 * top.size).sort((a, b) => a.vBase - b.vBase)) {
         if (Math.min(l.uEnd, right) - Math.max(l.u, left) <= 0 || l.u < top.u - 1) continue;
-        if (l.vBase - end.vBase > 2.3 * end.size || STOP.test(l.text)) break;
+        if (l.vBase - end.vBase > 2.3 * end.size || stops(l.text, end.text)) break;
         taken.push(l); end = l; right = Math.max(right, l.uEnd);
       }
       last = end;
     }
-    let flow = flowOf(taken);
+    // One ingredient to a line, with nothing between them.
+    const columns = taken.length >= 5 && !/[,;•|●▪]/.test(taken.map((l) => l.text).join("")) && !taken.some((l) => / [/–-] /.test(l.text));
+    let flow = flowOf(taken, columns);
     const start = flow.text.search(/\bingredients?\b/i);
     const skip = flow.text.slice(start).match(/^ingredients?\s*[:.\-–]?\s*/i)![0].length + start;
     const stop = flow.text.slice(skip).search(STOP_MID);
     const end = stop >= 0 ? skip + stop + 1 : flow.text.length;
-    flow = { ...flow, text: flow.text.slice(skip, end), chars: flow.chars.slice(skip, end) };
+    const body = commas(flow.text.slice(skip, end).replace(/^, /, "  "));
+    flow = { ...flow, text: body, chars: flow.chars.slice(skip, end), cut: OPEN.test(body) };
     taken.forEach((l) => used.add(l));
     if (flow.text.trim().length > 2) lists.push(flow);
   }
@@ -198,17 +212,32 @@ export function ingredientLists(label: Label): Flow[] {
   return lists;
 }
 
+const blocksOf = (lines: Line[]) => {
+  const blocks: Line[][] = [];
+  for (const l of lines) {
+    const b = blocks.find((x) => { const e = x[x.length - 1]; return e.page === l.page && e.angle === l.angle && l.vBase - e.vBase > 0.3 * e.size && l.vBase - e.vBase < 2 * e.size && Math.abs(l.size - e.size) < 0.15 * e.size && Math.min(l.uEnd, e.uEnd) > Math.max(l.u, e.u); });
+    if (b && !stops(l.text, b[b.length - 1].text)) b.push(l); else blocks.push([l]);
+  }
+  return blocks;
+};
+const count = (t: string) => (t.match(/,/g) ?? []).length;
+
 /** Comma-heavy text with several food words reads like an ingredients list that has lost its heading. */
 function headless(label: Label): Flow[] {
-  const blocks: Line[][] = [];
-  for (const l of label.lines) {
-    const b = blocks.find((x) => { const e = x[x.length - 1]; return e.page === l.page && e.angle === l.angle && l.vBase - e.vBase > 0.3 * e.size && l.vBase - e.vBase < 2 * e.size && Math.abs(l.size - e.size) < 0.15 * e.size && Math.min(l.uEnd, e.uEnd) > Math.max(l.u, e.u); });
-    if (b && !STOP.test(l.text)) b.push(l); else blocks.push([l]);
-  }
-  return blocks.map((b) => flowOf(b)).filter((f) => {
-    const commas = (f.text.match(/,/g) ?? []).length;
-    return commas >= 4 && f.text.length / commas < 30 && !/\d\s*k(j|cal)\b|[A-Z]{1,2}\d{1,2}[A-Z]? \d[A-Z]{2}|ingredients in/i.test(f.text) && !STOP.test(f.text);
-  }).map((f) => ({ ...f, headless: true }));
+  return blocksOf(label.lines).map((b) => flowOf(b)).map((f) => ({ ...f, text: commas(f.text) })).filter((f) => {
+    const n = count(f.text);
+    return n >= 4 && f.text.length / n < 30 && !/\d\s*k(j|cal)\b|[A-Z]{1,2}\d{1,2}[A-Z]? \d[A-Z]{2}|ingredients in/i.test(f.text) && !stops(f.text);
+  }).map((f) => ({ ...f, headless: true, cut: OPEN.test(f.text) }));
+}
+
+/** Text outside every list that still reads like ingredients: a second component, a missed column, an odd heading. */
+export function strays(label: Label, lists: Flow[]): Flow[] {
+  const used = new Set(lists.flatMap((f) => f.lines));
+  return blocksOf(label.lines.filter((l) => !used.has(l))).map((b) => flowOf(b)).filter((f) => {
+    const start = f.text.split(",")[0];
+    if (/may (also )?contain|made in|produced|handles|factory|kitchen|allerg|suitable|free from|see ingredients|\bstore\b|serve|enjoy|perfect|delicious|try /i.test(start) || /\d\s*k(j|cal)\b|[A-Z]{1,2}\d{1,2}[A-Z]? \d[A-Z]{2}/.test(f.text)) return false;
+    return count(commas(f.text)) >= (/^[\w\s&'-]{2,45}:/.test(f.text) || /\bingredients?\b/i.test(f.text) ? 1 : 2);
+  });
 }
 
 /** Height of the lowercase letters in a line, in mm. null when it can't be measured. */

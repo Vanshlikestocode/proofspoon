@@ -108,7 +108,7 @@ export function particulars(label: Label, lists: Flow[], pack: Pack): Finding[] 
   if (!useBy && !store) out.push({ check: "storage", status: "unknown", rule: "storage", title: "Couldn't tell if storage instructions are needed", detail: "None were found. Add them if the food keeps its quality only under certain conditions." });
 
   // Address
-  if (!L.some((l) => POSTCODE.test(withNext(L, l).toUpperCase()))) missing("part-address", "address", "UK postal address", "Give the name and a full postal address, with postcode, in the UK, Channel Islands or Isle of Man. A website, email or phone number isn't enough.");
+  if (!L.some((l) => POSTCODE.test(withNext(L, l).replace(/\d\s?(mg|kg|ml|cl|kj)\b/g, "").toUpperCase()))) missing("part-address", "address", "UK postal address", "Give the name and a full postal address, with postcode, in the UK, Channel Islands or Isle of Man. A website, email or phone number isn't enough.");
 
   // Lot mark
   if (!L.some((l) => /\b(lot|batch)\b|\bL\s?\d{3,}/i.test(l.text))) out.push({ check: "part-lot", status: "unknown", rule: "lot", title: "Couldn't check the lot mark", detail: "None is in the artwork. It may be added at packing, and a date with day and month can do the job." });

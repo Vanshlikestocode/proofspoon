@@ -164,7 +164,7 @@ describe("hostile and broken files", () => {
 });
 
 describe("every finding cites a real rule", () => {
-  it("rules are complete", () => { for (const r of RULES) { expect(r.url).toMatch(/^https:/); expect(r.quote.length).toBeGreaterThan(2); expect(r.checked).toMatch(/^\d{4}-/); } });
+  it("rules are complete", () => { for (const r of RULES) { expect(r.url).toMatch(/^https:/); expect(r.quote.length).toBeGreaterThan(2); expect(r.checked).toMatch(/^\d{1,2} \w+ \d{4}$/); } });
   it("no finding promises anything", async () => {
     for (const r of [await list("Sugar, whey, wheat, tahini, E202, flour."), await check([]), await swap("240g", null)]) for (const f of r.findings) {
       expect(RULES.some((x) => x.id === f.rule), f.rule).toBe(true);

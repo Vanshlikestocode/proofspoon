@@ -42,7 +42,7 @@ describe("lookalikes aren't allergens", () => {
     expect(await allergenProblems(`Sugar, rice, ${w}, salt, apples, dates.`)).toEqual([]);
   });
   it.each([["almond milk", "nuts"], ["oat milk", "gluten"], ["soya cream", "soya"], ["peanut butter", "peanuts"], ["cashew cheese", "nuts"]])("%s still counts as %s", (w, a) => {
-    expect(findAllergens(w).map((h) => h.term.allergen)).toEqual([a]);
+    expect(findAllergens(w).filter((h) => h.term.kind !== "maybe").map((h) => h.term.allergen)).toEqual([a]);
   });
   it("a lookalike doesn't hide the allergen beside it", () => {
     for (const s of ["coconut, milk", "cocoa, butter", "coconut milk (milk)", "coconut (milk)"]) expect(findAllergens(s).some((h) => h.term.allergen === "milk"), s).toBe(true);
