@@ -6,7 +6,7 @@ export default function MissRates() {
   const a = BLIND.allergens;
   const chart = BLIND.rows.map(({ name, caught, couldnt, silent }) => ({ name, caught, couldnt, silent }));
   return (
-    <div className="wrap pb-12 pt-8">
+    <div className="wrap pb-12 pt-28">
       <h1 className="max-w-[18ch] text-[clamp(2.4rem,5vw,4rem)]">It missed {a.silent} of {a.n} allergen faults</h1>
       <p className="mt-5 max-w-[65ch] text-lg">That&rsquo;s {pct(a.silent / a.n)} missed without a word, on {BLIND.labels} made-up labels. The set is small: the true rate on labels like these could be as high as {pct(worst(a.silent, a.n))}. Real labels are messier, so expect more misses. Don&rsquo;t rely on this to find allergens.</p>
       <section aria-labelledby="by-check" className="mt-12">

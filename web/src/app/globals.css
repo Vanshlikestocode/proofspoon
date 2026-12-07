@@ -1,15 +1,16 @@
 @import "tailwindcss";
 @theme {
-  --color-bg: #0e0f10; --color-surface: #17191b; --color-raised: #212427; --color-line: #35393d; --color-edge: #7a8086;
-  --color-fg: #f3f1ec; --color-muted: #b4b6b5; --color-proof: #ffffff; --color-ink: #17191b;
-  --color-mark: #ff5c9a; --color-mark-fg: #1b060e; --color-query: #5cc8e8; --color-query-fg: #04181f; --color-plain: #d9d5ca;
-  --font-sans: var(--font-brico); --font-serif: var(--font-news); --font-mono: var(--font-spline);
+  --color-bg: #ffd160; --color-surface: #ffe39a; --color-raised: #fff0c4; --color-line: #d99a2b; --color-edge: #8a4a3c;
+  --color-fg: #3b0a1e; --color-muted: #662038; --color-proof: #ffffff; --color-ink: #2b0716; --color-wall: #c9dc8a;
+  --color-mark: #a80840; --color-mark-fg: #fff4e0; --color-query: #0f4f8a; --color-query-fg: #fff4e0; --color-plain: #b30b45;
+  --font-sans: var(--font-figtree); --font-display: var(--font-capra); --font-mono: var(--font-spline);
 }
 @theme { --radius-proof: 2px; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
 @layer base {
   html { background: var(--color-bg); color: var(--color-fg); scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body { font-family: var(--font-sans), sans-serif; font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { text-wrap: balance; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.05; letter-spacing: -0.01em; font-weight: 400; font-family: var(--font-display), serif; }
+  h3 { font-family: var(--font-sans), sans-serif; font-weight: 600; }
   a, button, summary, input, select, [tabindex] { outline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--color-fg); }
   ::selection { background: var(--color-mark); color: var(--color-mark-fg); }
@@ -27,3 +28,6 @@
 .crops::before, .crops::after { content: ""; position: absolute; inset: -16px; pointer-events: none; --c: var(--color-edge);
   background: linear-gradient(var(--c) 0 0) 16px 0 / 1px 11px, linear-gradient(var(--c) 0 0) calc(100% - 16px) 0 / 1px 11px, linear-gradient(var(--c) 0 0) 16px 100% / 1px 11px, linear-gradient(var(--c) 0 0) calc(100% - 16px) 100% / 1px 11px; background-repeat: no-repeat; }
 .crops::after { background: linear-gradient(var(--c) 0 0) 0 16px / 11px 1px, linear-gradient(var(--c) 0 0) 100% 16px / 11px 1px, linear-gradient(var(--c) 0 0) 0 calc(100% - 16px) / 11px 1px, linear-gradient(var(--c) 0 0) 100% calc(100% - 16px) / 11px 1px; background-repeat: no-repeat; }
+
+/* Captions are printed stickers, so they read over any picture. */
+.sticker { display: inline-block; background: var(--color-mark); color: var(--color-mark-fg); border-radius: 4px; padding: clamp(1rem, 2.4vw, 2rem) clamp(1.2rem, 3vw, 2.6rem); rotate: -1.6deg; box-shadow: 0 24px 50px -18px rgb(43 7 22 / 0.55); }

@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "The rules we check" };
 export default function Rules() {
   const eu = RULES.filter((r) => r.basis !== "GB guidance").length;
   return (
-    <div className="wrap pb-12 pt-8">
+    <div className="wrap pb-12 pt-28">
       <h1 className="text-[clamp(2.4rem,5vw,4rem)]">The rules we check</h1>
       <p className="mt-5 max-w-[65ch] text-lg text-muted">Every finding points to one of these {RULES.length} entries. They cover prepacked food sold in Great Britain. Northern Ireland, loose food, food packed for direct sale, health claims, alcoholic drinks and meat origin aren&rsquo;t covered.</p>
       <p className="mt-4 max-w-[65ch] rounded-md border border-edge bg-surface p-4"><strong className="font-semibold">Still to be checked by a person.</strong> legislation.gov.uk blocks automated reading, so {eu} entries quote the European text of the same article and are marked. Great Britain&rsquo;s version can differ. The UK and EU have signed an agreement on food rules that will apply from 1 March 2028, so these may change.</p>

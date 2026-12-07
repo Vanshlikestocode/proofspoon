@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Checker } from "@/components/Checker";
-import { Looks } from "@/components/Looks";
 import CountUp from "@/components/vendor/CountUp";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/vendor/accordion";
 import { BLIND, FIRST } from "@/lib/scores";
@@ -17,13 +16,14 @@ export default function Home() {
   return (
     <>
       <Checker />
-      <section aria-labelledby="looks" className="wrap py-20">
-        <h2 id="looks" className="mb-8 text-[clamp(2rem,4vw,3.2rem)]">What it looks at</h2>
-        <Looks />
-      </section>
-      <section aria-labelledby="misses" className="bg-plain py-20 text-ink">
+      <section aria-labelledby="misses" className="bg-mark py-24 text-mark-fg">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)]">
-          <p className="text-[clamp(6rem,17vw,13rem)] font-bold leading-[0.8] tracking-tighter" aria-hidden="true"><CountUp from={BLIND.allergens.n} to={BLIND.allergens.silent} duration={1.2} /><span className="text-[0.4em] tracking-normal"> of {BLIND.allergens.n}</span></p>
+          <div>
+            <p className="text-[clamp(6rem,17vw,13rem)] font-display leading-[0.85]" aria-hidden="true"><CountUp from={BLIND.allergens.n} to={BLIND.allergens.silent} duration={1.2} /><span className="text-[0.4em] tracking-normal"> of {BLIND.allergens.n}</span></p>
+            {/* One jar for every allergen fault. */}
+            <div aria-hidden="true" className="mt-8 grid grid-cols-[repeat(13,auto)] justify-start gap-1.5">{Array.from({ length: BLIND.allergens.n }, (_, i) => <svg key={i} viewBox="0 0 14 18" className={`w-[clamp(0.9rem,1.5vw,1.35rem)] ${i < BLIND.allergens.silent ? "text-[#ffd160]" : i < BLIND.allergens.silent + BLIND.allergens.couldnt ? "text-[#9fd0ff]" : "text-mark-fg/30"}`}><path fill="currentColor" d="M2 0h10v3H2zM1.5 4h11Q14 5 14 7v8q0 3-3 3H3q-3 0-3-3V7q0-2 1.5-3z" /></svg>)}</div>
+            <p className="mt-3 text-sm font-semibold"><span className="text-[#ffd160]">{BLIND.allergens.silent} missed</span>, <span className="text-[#b5dbff]">{BLIND.allergens.couldnt} couldn&rsquo;t check</span>, {BLIND.allergens.caught} caught</p>
+          </div>
           <div>
             <h2 id="misses" className="text-[clamp(1.8rem,3.4vw,2.8rem)]">Allergen faults it missed in our last test</h2>
             <p className="mt-4 max-w-[55ch] text-lg">{BLIND.allergens.silent} of {BLIND.allergens.n}, on {BLIND.labels} made-up labels it hadn&rsquo;t seen. The test before that, it missed {FIRST.allergens.silent} of {FIRST.allergens.n}, and real labels are messier. A missed allergen can kill someone, so we publish the misses for every check. Treat this as a second pair of eyes.</p>
@@ -41,7 +41,7 @@ export default function Home() {
           <p className="mt-2 max-w-[55ch] text-muted">Before we charge anyone, we need professional indemnity insurance, terms of service, and a labelling specialist&rsquo;s review of the rules. Until then, every check on this page is free.</p>
         </div>
       </section>
-      <section aria-labelledby="limits" className="wrap grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <section aria-labelledby="limits" className="wrap grid gap-x-16 gap-y-6 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <h2 id="limits" className="text-[clamp(2rem,4vw,3.2rem)]">What it can&rsquo;t do</h2>
         <Accordion type="single" collapsible className="border-t border-line">{LIMITS.map(([q, a]) => <AccordionItem key={q} value={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent>{a}</AccordionContent></AccordionItem>)}</Accordion>
       </section>

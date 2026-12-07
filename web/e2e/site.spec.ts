@@ -9,7 +9,7 @@ const audit = async (page: Page) => {
 };
 const fits = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 const pdf = async (text: string[]) => { const d = await PDFDocument.create(), f = await d.embedFont(StandardFonts.Helvetica), p = d.addPage([425, 270]); text.forEach((t, i) => p.drawText(t, { x: 20, y: 240 - i * 14, size: 8, font: f })); return Buffer.from(await d.save()); };
-const give = (page: Page, buffer: Buffer, name = "label.pdf") => page.locator("input[type=file]").setInputFiles({ name, mimeType: "application/pdf", buffer });
+const give = (page: Page, buffer: Buffer, name = "label.pdf") => page.locator("input[type=file]").first().setInputFiles({ name, mimeType: "application/pdf", buffer });
 const verdict = (page: Page) => page.locator("#verdict");
 
 let errors: string[], outside: string[];
@@ -28,7 +28,7 @@ for (const path of ["/", "/rules", "/miss-rates", "/nope"]) test(`${path} is acc
   await fits(page); await audit(page);
 });
 
-for (const [name, say] of [["Granola", /4 problems found/], ["Beetroot dip", /problems found/], ["Oatcakes", /^Couldn't check/]] as const) test(`${name} sample`, async ({ page }) => {
+for (const [name, say] of [["Pecan honey", /8 problems found/], ["Beetroot dip", /problems found/], ["Oatcakes", /^Couldn't check/]] as const) test(`${name} sample`, async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: new RegExp(`^${name}`) }).click();
   await expect(verdict(page)).toHaveText(say, { timeout: 30_000 });
@@ -40,7 +40,7 @@ for (const [name, say] of [["Granola", /4 problems found/], ["Beetroot dip", /pr
 
 test("findings open, link to a rule and mark the artwork", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /^Granola/ }).click();
+  await page.getByRole("button", { name: /^Pecan honey/ }).click();
   await page.getByRole("button", { name: /^Finding 2/ }).click({ timeout: 30_000 });
   const row = page.locator("#finding-1");
   await expect(row.getByRole("button")).toHaveAttribute("aria-expanded", "true");
@@ -52,10 +52,10 @@ test("findings open, link to a rule and mark the artwork", async ({ page }) => {
 test("the whole thing works by keyboard", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to the checker" })).toBeFocused();
-  const granola = page.getByRole("button", { name: /^Granola/ });
-  for (let i = 0; i < 12 && !(await granola.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press("Tab");
-  await expect(granola).toBeFocused();
+  await expect(page.getByRole("link", { name: "Skip to the checker" }).first()).toBeFocused();
+  const honey = page.getByRole("button", { name: /^Pecan honey/ });
+  for (let i = 0; i < 16 && !(await honey.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await expect(honey).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(verdict(page)).toBeFocused({ timeout: 30_000 });
   const first = page.locator("#finding-0 button");
@@ -74,7 +74,7 @@ test("pack details re-check the label", async ({ page }) => {
 
 test("report downloads, with the warning and no scripts", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /^Granola/ }).click();
+  await page.getByRole("button", { name: /^Pecan honey/ }).click();
   const [d] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download report" }).click({ timeout: 30_000 })]);
   const html = readFileSync((await d.path())!, "utf8");
   expect(html).toContain("A competent person must still review"); expect(html).toContain("data:image/jpeg"); expect(html).not.toContain("<script");
@@ -101,8 +101,8 @@ for (const [name, make] of bad) test(`bad file: ${name}`, async ({ page }) => {
   await expect(page.getByText(/^Nothing found by/)).toHaveCount(0);
   // It recovers.
   if (await verdict(page).count()) await page.getByRole("button", { name: "Check another" }).click();
-  await page.getByRole("button", { name: /^Granola/ }).click();
-  await expect(verdict(page)).toHaveText(/4 problems/, { timeout: 30_000 });
+  await page.getByRole("button", { name: /^Pecan honey/ }).click();
+  await expect(verdict(page)).toHaveText(/8 problems/, { timeout: 30_000 });
 });
 
 test("a flat image is read by OCR and never cleared", async ({ page }) => {
@@ -117,4 +117,31 @@ test("a flat image is read by OCR and never cleared", async ({ page }) => {
 
 test("no wording ever clears a label", async ({ page }) => {
   for (const path of ["/", "/rules", "/miss-rates"]) { await page.goto(path); expect(await page.locator("body").innerText()).not.toMatch(/\b(is|are|fully) (compliant|safe)\b|\bpassed\b|all[- ]clear|approved/i); }
+});
+
+test("with motion on, the jar runs the check, stops and starts again", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/?shots");
+  await page.waitForFunction(() => "jar" in window);
+  await fits(page);
+  await page.getByRole("button", { name: "Show me one" }).click();
+  await expect(page.getByRole("button", { name: "Show another (3)" })).toBeVisible();
+  await page.locator("#check").getByRole("button", { name: /^Oatcakes/ }).click();
+  await page.getByRole("button", { name: "Stop" }).click();
+  await page.getByRole("button", { name: "Check this jar" }).click();
+  await expect(verdict(page)).toHaveText(/8 problems found/, { timeout: 30_000 });
+  await page.getByRole("button", { name: "Next finding" }).click();
+  await expect(page.locator("#finding-0 button")).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "See it on a jar" }).click();
+  await page.getByRole("button", { name: "Back to the findings" }).click();
+  await expect(verdict(page)).toBeVisible();
+});
+
+test("without WebGL the checker still works", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return kind.startsWith("webgl") ? null : get.call(this, kind as "2d", ...(rest as [])); } as typeof get; });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Check this jar" }).click();
+  await expect(verdict(page)).toHaveText(/8 problems found/, { timeout: 30_000 });
+  errors = errors.filter((e) => !/WebGL/.test(e)); // three.js reports it; that's expected here
 });
