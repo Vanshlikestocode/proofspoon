@@ -1,0 +1,13 @@
+import { CAVEAT, NOTHING_FOUND, type Report } from "@/engine/analyse";
+import { rule } from "@/engine/rules";
+import type { RawPage } from "@/engine/types";
+import { NAME } from "@/lib/site";
+
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** A self-contained HTML report. Every value from the PDF is escaped. */
+export function reportHtml(file: string, r: Report, pages: RawPage[], images: string[], date: Date): string {
+  const pins = (p: number) => r.findings.map((f, i) => (f.page === p && f.box ? `<b class="${f.status}" style="left:${(f.box.x / pages[p].width) * 100}%;top:${(f.box.y / pages[p].height) * 100}%">${i + 1}</b>` : "")).join("");
+  const rows = r.findings.map((f, i) => { const u = rule(f.rule); return `<li value="${i + 1}" class="${f.status}"><h3>${f.status === "problem" ? "Problem" : "Couldn't check"}: ${esc(f.title)}</h3><p>${esc(f.detail)}</p><p class="r">${esc(u.title)}: “${esc(u.quote)}” (${esc(u.source)}, ${esc(u.cite)}; read ${u.checked}${u.basis === "GB guidance" ? "" : "; EU text of the same article"}). <a href="${esc(u.url)}">Source</a></p></li>`; }).join("");
+  return `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline'"><title>Label report: ${esc(file)}</title><style>body{font:16px/1.5 Georgia,serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#17191b}h1,h2,h3{font-family:Arial,sans-serif;line-height:1.2}h3{font-size:1rem;margin:0}figure{position:relative;margin:1.5rem 0;border:1px solid #999}img{display:block;width:100%}figure b{position:absolute;transform:translate(-50%,-50%);min-width:1.6em;border-radius:1em;background:#a3124f;color:#fff;font:700 12px/1.6 Arial;text-align:center}figure b.unknown{background:#0b5a75}li{margin:0 0 1.2rem;padding-left:.5rem}li.problem{border-left:4px solid #a3124f}li.unknown{border-left:4px dashed #0b5a75}p{margin:.3rem 0}.r{font-size:.85rem;color:#444}.w{border:2px solid #17191b;padding:1rem}</style><h1>${esc(r.headline)}</h1><p>${esc(file)}, checked ${date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} with ${NAME}. Great Britain rules for prepacked food.</p><div class="w"><p><strong>A competent person must still review this label.</strong> Anything not listed below means only that these checks found nothing. They can miss things, including allergens.</p><p>${esc(CAVEAT)}</p></div>${images.map((s, p) => `<figure><img src="${esc(s)}" alt="Label artwork, page ${p + 1}">${pins(p)}</figure>`).join("")}<h2>Findings</h2>${rows ? `<ol>${rows}</ol>` : `<p>${esc(NOTHING_FOUND)}.</p>`}</html>`;
+}

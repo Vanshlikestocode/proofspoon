@@ -5,3 +5,25 @@
   --color-mark: #ff5c9a; --color-mark-fg: #1b060e; --color-query: #5cc8e8; --color-query-fg: #04181f; --color-plain: #d9d5ca;
   --font-sans: var(--font-brico); --font-serif: var(--font-news); --font-mono: var(--font-spline);
 }
+@theme { --radius-proof: 2px; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+@layer base {
+  html { background: var(--color-bg); color: var(--color-fg); scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { font-family: var(--font-sans), sans-serif; font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+  a, button, summary, input, select, [tabindex] { outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--color-fg); }
+  ::selection { background: var(--color-mark); color: var(--color-mark-fg); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+}
+@utility wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+@utility btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.25rem; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background-color 120ms, transform 120ms; &:active { transform: scale(0.98); } }
+@utility btn-main { background: var(--color-mark); color: var(--color-mark-fg); &:hover { background: color-mix(in srgb, var(--color-mark) 85%, white); } }
+@utility btn-quiet { border: 1px solid var(--color-edge); &:hover { background: var(--color-raised); } }
+@utility field { width: 100%; min-height: 2.75rem; border: 1px solid var(--color-edge); border-radius: 6px; background: var(--color-raised); padding: 0.4rem 0.75rem; }
+@utility link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; &:hover { color: var(--color-mark); } }
+
+/* Printer's crop marks around the proof. */
+.crops { position: relative; margin: 18px; }
+.crops::before, .crops::after { content: ""; position: absolute; inset: -16px; pointer-events: none; --c: var(--color-edge);
+  background: linear-gradient(var(--c) 0 0) 16px 0 / 1px 11px, linear-gradient(var(--c) 0 0) calc(100% - 16px) 0 / 1px 11px, linear-gradient(var(--c) 0 0) 16px 100% / 1px 11px, linear-gradient(var(--c) 0 0) calc(100% - 16px) 100% / 1px 11px; background-repeat: no-repeat; }
+.crops::after { background: linear-gradient(var(--c) 0 0) 0 16px / 11px 1px, linear-gradient(var(--c) 0 0) 100% 16px / 11px 1px, linear-gradient(var(--c) 0 0) 0 calc(100% - 16px) / 11px 1px, linear-gradient(var(--c) 0 0) 100% calc(100% - 16px) / 11px 1px; background-repeat: no-repeat; }

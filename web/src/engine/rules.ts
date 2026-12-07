@@ -4,7 +4,7 @@ const TG = "https://www.gov.uk/government/publications/food-allergen-labelling-a
 const GOV = "https://www.gov.uk/guidance/food-labelling-giving-food-information-to-consumers";
 const EU = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20250401";
 const NUT = "https://www.gov.uk/government/publications/technical-guidance-on-nutrition-labelling";
-const D = "2026-12-07";
+const D = "7 December 2026";
 const tg = (id: string, title: string, says: string, quote: string, para: string): Rule => ({ id, title, says, quote, source: "FSA technical guidance, updated 3 November 2026", cite: `Paragraph ${para}`, url: TG, checked: D, basis: "GB guidance" });
 const gov = (id: string, title: string, says: string, quote: string, cite = "Food labelling guidance"): Rule => ({ id, title, says, quote, source: "GOV.UK", cite, url: GOV, checked: D, basis: "GB guidance" });
 const eu = (id: string, title: string, says: string, quote: string, cite: string): Rule => ({ id, title, says, quote, source: "Regulation 1169/2011", cite, url: EU, checked: D, basis: "EU text of the same article" });
@@ -33,11 +33,11 @@ export const RULES: Rule[] = [
   { id: "qty-height", title: "Quantity figure height", says: "2 mm under 50 g or ml, 3 mm to 200, 4 mm to 1,000, 6 mm above. Packs labelled only under food rules may use the smaller type limit.", quote: "Minimum height of figures", source: "GOV.UK", cite: "Packaged Goods Regulations 2006 guidance, section 8", url: "https://www.gov.uk/government/publications/packaged-goods-regulations-2006", checked: D, basis: "GB guidance" },
   { id: "address", title: "UK address", says: "A postal address in the UK, Channel Islands or Isle of Man.", quote: "must include a UK address for the FBO", source: "GOV.UK", cite: "Food labelling guidance", url: GOV, checked: D, basis: "GB guidance" },
   eu("date", "Date wording", "'Best before' with a day, 'best before end' without one, or 'use by'.", "Best before end …", "Annex X"),
-  eu("storage", "Use by needs storage advice", "A use-by date is followed by how to store the food.", "special storage conditions", "Annex X(2) and Article 25"),
+  eu("storage", "Use by needs storage advice", "A use-by date is followed by how to store the food.", "a description of the storage conditions which must be observed", "Annex X(2)"),
   { id: "lot", title: "Lot mark", says: "Most prepacked food carries a lot mark, or a day-and-month date that does the same job.", quote: "must carry lot or batch marking", source: "Business Companion (CTSI)", cite: "Date and lot marking, July 2026", url: "https://www.businesscompanion.info/en/quick-guides/food-and-drink/date-and-lot-marking-of-prepacked-food", checked: D, basis: "GB guidance" },
   { id: "nutrition", title: "Nutrition table", says: "Energy, fat, saturates, carbohydrate, sugars, protein and salt, in that order, per 100 g or 100 ml.", quote: "You must present the information in the following order", source: "Department of Health", cite: "Technical guidance on nutrition labelling, 2017", url: NUT, checked: D, basis: "GB guidance" },
   { id: "nutrition-exempt", title: "Small-producer exemption", says: "Fewer than 10 staff, small turnover, and selling direct or to local shops.", quote: "less than 10 employees and a turnover/balance sheet total of less than €2m", source: "Department of Health", cite: "Technical guidance on nutrition labelling, 2017", url: NUT, checked: D, basis: "GB guidance" },
-  eu("energy", "Energy arithmetic", "Fat 37 kJ, carbohydrate 17, protein 17 and fibre 8 per gram.", "The energy value to be declared shall be calculated using the conversion factors", "Annex XIV"),
+  eu("energy", "Energy arithmetic", "Fat 37 kJ, carbohydrate 17, protein 17 and fibre 8 per gram.", "The energy value to be declared shall be calculated using the following conversion factors", "Annex XIV"),
   eu("additives", "Additives need a job title", "An additive is named by what it does, then its name or E number.", "designated by the name of that category", "Annex VII Part C"),
   eu("sweetener", "Sweetener wording", "'With sweetener(s)' beside the name, and a phenylalanine note for aspartame.", "with sweetener(s)", "Annex III"),
   eu("origin", "Origin", "Origin rules for meat, and wherever the pack could mislead. Not checked here.", "might mislead the consumer", "Article 26"),

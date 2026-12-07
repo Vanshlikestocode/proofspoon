@@ -1,0 +1,146 @@
+{
+ "set": "heldout",
+ "date": "2026-12-07",
+ "labels": 64,
+ "by": {
+  "allergen-missing": {
+   "n": 7,
+   "caught": 6,
+   "couldnt": 0,
+   "silent": 1
+  },
+  "nutr-arith": {
+   "n": 5,
+   "caught": 4,
+   "couldnt": 0,
+   "silent": 1
+  },
+  "unreadable": {
+   "n": 8,
+   "caught": 4,
+   "couldnt": 4,
+   "silent": 0
+  },
+  "allergen-reference": {
+   "n": 26,
+   "caught": 18,
+   "couldnt": 3,
+   "silent": 5
+  },
+  "part-quantity": {
+   "n": 5,
+   "caught": 4,
+   "couldnt": 1,
+   "silent": 0
+  },
+  "allergen-emphasis": {
+   "n": 33,
+   "caught": 27,
+   "couldnt": 1,
+   "silent": 5
+  },
+  "quid": {
+   "n": 5,
+   "caught": 3,
+   "couldnt": 0,
+   "silent": 2
+  },
+  "storage": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "allergen-statement": {
+   "n": 5,
+   "caught": 4,
+   "couldnt": 0,
+   "silent": 1
+  },
+  "nutr-units": {
+   "n": 5,
+   "caught": 3,
+   "couldnt": 0,
+   "silent": 2
+  },
+  "date-wording": {
+   "n": 6,
+   "caught": 6,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-nutrition": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "qty-height": {
+   "n": 5,
+   "caught": 2,
+   "couldnt": 0,
+   "silent": 3
+  },
+  "xheight": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-address": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-ingredients": {
+   "n": 4,
+   "caught": 3,
+   "couldnt": 0,
+   "silent": 1
+  },
+  "nutr-order": {
+   "n": 5,
+   "caught": 4,
+   "couldnt": 0,
+   "silent": 1
+  },
+  "allergen-claim": {
+   "n": 5,
+   "caught": 4,
+   "couldnt": 0,
+   "silent": 1
+  },
+  "nutr-missing-row": {
+   "n": 5,
+   "caught": 4,
+   "couldnt": 0,
+   "silent": 1
+  },
+  "part-date": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  }
+ },
+ "clean": 14,
+ "cleanAlarmed": 8,
+ "falseAlarms": 76,
+ "alarmBy": {
+  "part-nutrition": 13,
+  "part-quantity": 15,
+  "quid": 6,
+  "allergen-missing": 13,
+  "part-address": 2,
+  "nutr-missing-row": 5,
+  "nutr-units": 4,
+  "allergen-reference": 7,
+  "xheight": 1,
+  "allergen-emphasis": 1,
+  "part-ingredients": 2,
+  "part-name": 3,
+  "part-date": 2,
+  "nutr-arith": 2
+ }
+}

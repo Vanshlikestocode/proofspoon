@@ -29,7 +29,7 @@ async function ocr(pic: Picture, page: number, widthMm: number): Promise<OcrWord
   return out;
 }
 
-const norm = (s = "") => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9%]+/g, " ").trim();
+const norm = (s = "") => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/-/g, "").replace(/[^a-z0-9%]+/g, " ").trim();
 const stems = (s: string) => s.replace(/ies$|y$|s$/, "");
 const NAMED = /^(allergen-(emphasis|reference|missing)|quid)$/;
 const points = (f: Finding, x: Fault) => {
