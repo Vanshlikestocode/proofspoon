@@ -1,0 +1,565 @@
+[
+ {
+  "id": "t01",
+  "pdf": "pdf/t01.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t02",
+  "pdf": "pdf/t02.pdf",
+  "pack": {
+   "foodName": "Chickpea and beetroot dip",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t03",
+  "pdf": "pdf/t03.pdf",
+  "pack": {
+   "foodName": "Cheddar cheese oatcakes",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t04",
+  "pdf": "pdf/t04.pdf",
+  "pack": {
+   "foodName": "Red lentil dal with coconut milk",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t05",
+  "pdf": "pdf/t05.pdf",
+  "pack": {
+   "foodName": "Buckwheat and cocoa butter crispbread",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t06",
+  "pdf": "pdf/t06.pdf",
+  "pack": {
+   "foodName": "Smoked mackerel pâté",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t07",
+  "pdf": "pdf/t07.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Oats",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t08",
+  "pdf": "pdf/t08.pdf",
+  "pack": {
+   "foodName": "Chickpea and beetroot dip",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "tahini",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t09",
+  "pdf": "pdf/t09.pdf",
+  "pack": {
+   "foodName": "Cheddar cheese oatcakes",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "whey",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t10",
+  "pdf": "pdf/t10.pdf",
+  "pack": {
+   "foodName": "Cheddar cheese oatcakes",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-statement",
+    "target": "Contains",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t11",
+  "pdf": "pdf/t11.pdf",
+  "pack": {
+   "foodName": "Vegan red lentil dal with ghee",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-claim",
+    "target": "vegan",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t12",
+  "pdf": "pdf/t12.pdf",
+  "pack": {
+   "foodName": "Smoked mackerel pâté",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "mackerel",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t13",
+  "pdf": "pdf/t13.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "xheight",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t14",
+  "pdf": "pdf/t14.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "qty-height",
+    "target": "350g",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t15",
+  "pdf": "pdf/t15.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "quid",
+    "target": "pecan",
+    "note": ""
+   },
+   {
+    "check": "quid",
+    "target": "maple",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t16",
+  "pdf": "pdf/t16.pdf",
+  "pack": {
+   "foodName": "Chickpea and beetroot dip",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "date-wording",
+    "target": "Sell by",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t17",
+  "pdf": "pdf/t17.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "date-wording",
+    "target": "end",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t18",
+  "pdf": "pdf/t18.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "date-wording",
+    "target": "Best before",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t19",
+  "pdf": "pdf/t19.pdf",
+  "pack": {
+   "foodName": "Chickpea and beetroot dip",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "storage",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t20",
+  "pdf": "pdf/t20.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "nutr-order",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t21",
+  "pdf": "pdf/t21.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "nutr-units",
+    "target": "kJ",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t22",
+  "pdf": "pdf/t22.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "nutr-arith",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t23",
+  "pdf": "pdf/t23.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "nutr-arith",
+    "target": "saturates",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t24",
+  "pdf": "pdf/t24.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "nutr-missing-row",
+    "target": "protein",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t25",
+  "pdf": "pdf/t25.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "part-nutrition",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t26",
+  "pdf": "pdf/t26.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "part-address",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t27",
+  "pdf": "pdf/t27.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "part-quantity",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t28",
+  "pdf": "pdf/t28.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "part-date",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t29",
+  "pdf": "pdf/t29.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "part-ingredients",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t30",
+  "pdf": "pdf/t30.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t31",
+  "pdf": "pdf/t31.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t32",
+  "pdf": "pdf/t32.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t33",
+  "pdf": "pdf/t33.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ },
+ {
+  "id": "t34",
+  "pdf": "pdf/t34.pdf",
+  "pack": {
+   "foodName": "Walnut and maple granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-missing",
+    "target": "walnut",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t35",
+  "pdf": "pdf/t35.pdf",
+  "pack": {
+   "foodName": "Red lentil dal with coconut milk",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "soy",
+    "note": ""
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "wheat",
+    "note": ""
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "celeriac",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t36",
+  "pdf": "pdf/t36.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t37",
+  "pdf": "pdf/t37.pdf",
+  "pack": {
+   "foodName": "Maple and pecan granola",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t38",
+  "pdf": "pdf/t38.pdf",
+  "pack": {
+   "foodName": "Cheddar cheese oatcakes",
+   "largestFaceCm2": 142.5,
+   "pictured": []
+  },
+  "faults": []
+ }
+]

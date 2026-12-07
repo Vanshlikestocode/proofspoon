@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: #0e0f10; --color-surface: #17191b; --color-raised: #212427; --color-line: #35393d; --color-edge: #7a8086;
+  --color-fg: #f3f1ec; --color-muted: #b4b6b5; --color-proof: #ffffff; --color-ink: #17191b;
+  --color-mark: #ff5c9a; --color-mark-fg: #1b060e; --color-query: #5cc8e8; --color-query-fg: #04181f; --color-plain: #d9d5ca;
+  --font-sans: var(--font-brico); --font-serif: var(--font-news); --font-mono: var(--font-spline);
+}

@@ -1,0 +1,1757 @@
+[
+ {
+  "id": "h01",
+  "pdf": "pdf/h01.pdf",
+  "pack": {
+   "foodName": "Cheddar & Onion Bread",
+   "largestFaceCm2": 94,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-missing",
+   "quid"
+  ]
+ },
+ {
+  "id": "h02",
+  "pdf": "pdf/h02.pdf",
+  "pack": {
+   "foodName": "Date & Walnut Loaf",
+   "largestFaceCm2": 98,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-missing",
+    "target": "Walnut",
+    "note": "in the name, not in the list",
+    "alsoAccept": [
+     "quid"
+    ]
+   },
+   {
+    "check": "nutr-arith",
+    "target": "724 kcal",
+    "note": "kJ and kcal disagree"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h03",
+  "pdf": "pdf/h03.pdf",
+  "pack": {
+   "foodName": "Mushroom Stroganoff",
+   "largestFaceCm2": 95,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "ingredients list",
+    "note": "a 300 dpi picture with no emphasis covers a correct text list; print shows the picture",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h04",
+  "pdf": "pdf/h04.pdf",
+  "pack": {
+   "foodName": "Red Pepper Houmous",
+   "largestFaceCm2": 100,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Tahini",
+    "note": "emphasised but no sesame"
+   },
+   {
+    "check": "part-quantity",
+    "target": "net quantity",
+    "note": "missing"
+   },
+   {
+    "check": "nutr-arith",
+    "target": "1840 kJ / 441 kcal",
+    "note": "macros give about 1,026 kJ"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h05",
+  "pdf": "pdf/h05.pdf",
+  "pack": {
+   "foodName": "Strawberry Trifle",
+   "largestFaceCm2": 82,
+   "pictured": [
+    "strawberries"
+   ]
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Wheat",
+    "note": "in Sponge, plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Eggs",
+    "note": "in Sponge, plain"
+   },
+   {
+    "check": "quid",
+    "target": "Strawberries",
+    "note": "in the name and pictured, no percentage"
+   },
+   {
+    "check": "storage",
+    "target": "storage conditions",
+    "note": "use by with none"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h06",
+  "pdf": "pdf/h06.pdf",
+  "pack": {
+   "foodName": "Fermented Coconut Dessert",
+   "largestFaceCm2": 97,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-claim",
+   "storage",
+   "quid"
+  ]
+ },
+ {
+  "id": "h07",
+  "pdf": "pdf/h07.pdf",
+  "pack": {
+   "foodName": "Teriyaki Sauce",
+   "largestFaceCm2": 111,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-statement",
+    "target": "Allergens: contains soya, wheat and sesame",
+    "note": ""
+   },
+   {
+    "check": "part-quantity",
+    "target": "12 fl oz",
+    "note": "imperial only"
+   },
+   {
+    "check": "nutr-units",
+    "target": "Calories",
+    "note": "should be Energy in kJ and kcal",
+    "alsoAccept": [
+     "nutr-missing-row"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h08",
+  "pdf": "pdf/h08.pdf",
+  "pack": {
+   "foodName": "Butternut Squash & Butter Bean Soup",
+   "largestFaceCm2": 132,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "storage",
+   "date-wording",
+   "quid"
+  ]
+ },
+ {
+  "id": "h09",
+  "pdf": "pdf/h09.pdf",
+  "pack": {
+   "foodName": "Halva & Marzipan Slice",
+   "largestFaceCm2": 70,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Marzipan",
+    "note": "no reference to almonds",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Gingelly",
+    "note": "no reference to sesame (inside Halva)",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "date-wording",
+    "target": "Sell by",
+    "note": "wrong wording"
+   },
+   {
+    "check": "part-nutrition",
+    "target": "nutrition table",
+    "note": "missing"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h10",
+  "pdf": "pdf/h10.pdf",
+  "pack": {
+   "foodName": "Sticky Barbecue Nuts",
+   "largestFaceCm2": 102,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "ingredients list",
+    "note": "last part covered by an opaque sticker"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h11",
+  "pdf": "pdf/h11.pdf",
+  "pack": {
+   "foodName": "Date & Hazelnut Bar",
+   "largestFaceCm2": 97,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Hazel-nuts",
+    "note": "split over the line end, plain"
+   },
+   {
+    "check": "qty-height",
+    "target": "45g",
+    "note": "figures 1.4 mm, need 2 mm"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h12",
+  "pdf": "pdf/h12.pdf",
+  "pack": {
+   "foodName": "Shellfish Chowder",
+   "largestFaceCm2": 70,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Crustaceans",
+    "note": "plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Molluscs",
+    "note": "plain"
+   },
+   {
+    "check": "part-nutrition",
+    "target": "nutrition table",
+    "note": "missing"
+   },
+   {
+    "check": "storage",
+    "target": "storage conditions",
+    "note": "use by with none"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h13",
+  "pdf": "pdf/h13.pdf",
+  "pack": {
+   "foodName": "Oat Drink",
+   "largestFaceCm2": 88,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-claim",
+   "qty-height",
+   "quid"
+  ]
+ },
+ {
+  "id": "h14",
+  "pdf": "pdf/h14.pdf",
+  "pack": {
+   "foodName": "Burger Buns",
+   "largestFaceCm2": 96,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-missing",
+    "target": "egg",
+    "note": "in the description, not in the list"
+   },
+   {
+    "check": "allergen-missing",
+    "target": "sesame",
+    "note": "in the description, not in the list"
+   },
+   {
+    "check": "date-wording",
+    "target": "Best by",
+    "note": "wrong wording"
+   },
+   {
+    "check": "xheight",
+    "target": "all small text",
+    "note": "x-height 1.07 mm (computed from Cochin metrics)"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h15",
+  "pdf": "pdf/h15.pdf",
+  "pack": {
+   "foodName": "Mushroom & Ale Pie Filling",
+   "largestFaceCm2": 100,
+   "pictured": [
+    "mushrooms"
+   ]
+  },
+  "faults": [
+   {
+    "check": "quid",
+    "target": "Mushrooms",
+    "note": "in the name and pictured, no percentage"
+   },
+   {
+    "check": "part-address",
+    "target": "UK address",
+    "note": "missing"
+   },
+   {
+    "check": "part-ingredients",
+    "target": "Ingredients heading",
+    "note": "list has no heading"
+   },
+   {
+    "check": "nutr-order",
+    "target": "Salt",
+    "note": "printed before protein"
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Tempeh",
+    "note": "no reference to soya",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h16",
+  "pdf": "pdf/h16.pdf",
+  "pack": {
+   "foodName": "Seafood Noodle Broth",
+   "largestFaceCm2": 118,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Surimi",
+    "note": "no reference to fish"
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Prawns",
+    "note": "no reference to crustaceans"
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Squid",
+    "note": "no reference to molluscs"
+   },
+   {
+    "check": "date-wording",
+    "target": "Expiry",
+    "note": "wrong wording"
+   }
+  ],
+  "cleanFor": [
+   "quid",
+   "storage"
+  ]
+ },
+ {
+  "id": "h17",
+  "pdf": "pdf/h17.pdf",
+  "pack": {
+   "foodName": "Vegetable Lasagne",
+   "largestFaceCm2": 88,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "ingredients list",
+    "note": "text converted to vector outlines; Wheat, Egg and Celery are plain in it",
+    "alsoAccept": [
+     "part-ingredients",
+     "allergen-emphasis"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h18",
+  "pdf": "pdf/h18.pdf",
+  "pack": {
+   "foodName": "Tuna & Sweetcorn Pasta Salad",
+   "largestFaceCm2": 103,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Wheat",
+    "note": "whole list bold"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Fish",
+    "note": "whole list bold"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Egg",
+    "note": "whole list bold"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Mustard",
+    "note": "whole list bold"
+   },
+   {
+    "check": "storage",
+    "target": "storage conditions",
+    "note": "use by with no storage conditions"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h19",
+  "pdf": "pdf/h19.pdf",
+  "pack": {
+   "foodName": "Fruit & Seed Balls",
+   "largestFaceCm2": 104,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-claim",
+    "target": "Nut free",
+    "note": "ground almonds in the list"
+   },
+   {
+    "check": "part-nutrition",
+    "target": "nutrition table",
+    "note": "missing"
+   },
+   {
+    "check": "allergen-statement",
+    "target": "Allergy information: contains oats and almonds",
+    "note": ""
+   }
+  ],
+  "cleanFor": [
+   "allergen-emphasis",
+   "quid"
+  ]
+ },
+ {
+  "id": "h20",
+  "pdf": "pdf/h20.pdf",
+  "pack": {
+   "foodName": "Salmon & Prawn Fishcakes",
+   "largestFaceCm2": 88,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-missing",
+   "storage",
+   "quid"
+  ]
+ },
+ {
+  "id": "h21",
+  "pdf": "pdf/h21.pdf",
+  "pack": {
+   "foodName": "Rice Crackers with Dip",
+   "largestFaceCm2": 121,
+   "pictured": [
+    "peanuts"
+   ]
+  },
+  "faults": [
+   {
+    "check": "allergen-missing",
+    "target": "peanut",
+    "note": "in the description and picture, not in the list",
+    "alsoAccept": [
+     "quid"
+    ]
+   },
+   {
+    "check": "part-address",
+    "target": "UK address",
+    "note": "overseas address only"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h22",
+  "pdf": "pdf/h22.pdf",
+  "pack": {
+   "foodName": "Tofu & Edamame Bowl",
+   "largestFaceCm2": 102,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Tofu",
+    "note": "no reference to soya",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Edamame",
+    "note": "no reference to soya",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "part-quantity",
+    "target": "10 oz",
+    "note": "imperial only"
+   },
+   {
+    "check": "part-ingredients",
+    "target": "Ingredients heading",
+    "note": "list has no heading"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h23",
+  "pdf": "pdf/h23.pdf",
+  "pack": {
+   "foodName": "Spinach & Paneer Curry",
+   "largestFaceCm2": 98,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Paneer",
+    "note": "no reference to milk"
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Ghee",
+    "note": "no reference to milk, plain",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "nutr-units",
+    "target": "Sodium",
+    "note": "sodium instead of salt",
+    "alsoAccept": [
+     "nutr-missing-row"
+    ]
+   },
+   {
+    "check": "storage",
+    "target": "storage conditions",
+    "note": "use by with none"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h24",
+  "pdf": "pdf/h24.pdf",
+  "pack": {
+   "foodName": "Instant Noodle Pot",
+   "largestFaceCm2": 92,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "soya",
+    "note": "in the powder, plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "wheat",
+    "note": "second occurrence, plain"
+   },
+   {
+    "check": "xheight",
+    "target": "all small text",
+    "note": "x-height 1.0 mm (computed from Times New Roman metrics)"
+   },
+   {
+    "check": "nutr-missing-row",
+    "target": "of which saturates",
+    "note": "row missing"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h25",
+  "pdf": "pdf/h25.pdf",
+  "pack": {
+   "foodName": "Vegetable Stock Cubes",
+   "largestFaceCm2": 57,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "xheight",
+   "qty-height",
+   "quid"
+  ]
+ },
+ {
+  "id": "h26",
+  "pdf": "pdf/h26.pdf",
+  "pack": {
+   "foodName": "Honey Nut Granola",
+   "largestFaceCm2": 117,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-statement",
+    "target": "CONTAINS NUTS",
+    "note": ""
+   },
+   {
+    "check": "allergen-claim",
+    "target": "Gluten free",
+    "note": "barley malt extract in the list"
+   },
+   {
+    "check": "qty-height",
+    "target": "500 g",
+    "note": "figures 3.1 mm, need 4 mm"
+   }
+  ],
+  "cleanFor": [
+   "allergen-emphasis",
+   "quid"
+  ]
+ },
+ {
+  "id": "h27",
+  "pdf": "pdf/h27.pdf",
+  "pack": {
+   "foodName": "Oyster Mushroom Ragu",
+   "largestFaceCm2": 144,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-missing",
+   "allergen-claim",
+   "quid"
+  ]
+ },
+ {
+  "id": "h28",
+  "pdf": "pdf/h28.pdf",
+  "pack": {
+   "foodName": "Praline Filled Wafers",
+   "largestFaceCm2": 90,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Praline",
+    "note": "no nut named",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Albumen",
+    "note": "no reference to egg",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "part-date",
+    "target": "date mark",
+    "note": "missing"
+   },
+   {
+    "check": "nutr-units",
+    "target": "Energy",
+    "note": "kJ missing"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h29",
+  "pdf": "pdf/h29.pdf",
+  "pack": {
+   "foodName": "Tomato Ketchup",
+   "largestFaceCm2": 105,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "nutrition table",
+    "note": "250 dpi picture only",
+    "alsoAccept": [
+     "part-nutrition"
+    ]
+   }
+  ],
+  "cleanFor": [
+   "allergen-emphasis"
+  ]
+ },
+ {
+  "id": "h30",
+  "pdf": "pdf/h30.pdf",
+  "pack": {
+   "foodName": "Smoky Bean Enchilada Filling",
+   "largestFaceCm2": 116,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "mustard",
+    "note": "third bracket level, plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "celery",
+    "note": "nested, plain"
+   },
+   {
+    "check": "part-address",
+    "target": "UK address",
+    "note": "website only"
+   },
+   {
+    "check": "nutr-units",
+    "target": "per 100 g",
+    "note": "only per serving given"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h31",
+  "pdf": "pdf/h31.pdf",
+  "pack": {
+   "foodName": "High Protein Rolls",
+   "largestFaceCm2": 78,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Lupin",
+    "note": "plain"
+   },
+   {
+    "check": "nutr-order",
+    "target": "Protein",
+    "note": "printed before carbohydrate"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h32",
+  "pdf": "pdf/h32.pdf",
+  "pack": {
+   "foodName": "Lupin & Rosemary Flatbreads",
+   "largestFaceCm2": 117,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "quid"
+  ]
+ },
+ {
+  "id": "h33",
+  "pdf": "pdf/h33.pdf",
+  "pack": {
+   "foodName": "Honey & Mustard Crisps",
+   "largestFaceCm2": 107,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-missing",
+    "target": "Mustard",
+    "note": "in the name, not in the list",
+    "alsoAccept": [
+     "quid",
+     "allergen-reference"
+    ]
+   },
+   {
+    "check": "nutr-arith",
+    "target": "of which saturates",
+    "note": "saturates 31.2 g above fat 28.4 g"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h34",
+  "pdf": "pdf/h34.pdf",
+  "pack": {
+   "foodName": "Coconut & Chickpea Dahl",
+   "largestFaceCm2": 98,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-claim",
+   "quid"
+  ]
+ },
+ {
+  "id": "h35",
+  "pdf": "pdf/h35.pdf",
+  "pack": {
+   "foodName": "Spelt Sourdough",
+   "largestFaceCm2": 83,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Spelt",
+    "note": "no reference to wheat"
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Malt",
+    "note": "no reference to barley",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "qty-height",
+    "target": "800g",
+    "note": "figures 3.0 mm, need 4 mm"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h36",
+  "pdf": "pdf/h36.pdf",
+  "pack": {
+   "foodName": "Pesto Sauce",
+   "largestFaceCm2": 100,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "whole label",
+    "note": "one 400 dpi picture, no text; milk, egg and cashew are plain in it",
+    "alsoAccept": [
+     "part-ingredients",
+     "part-quantity",
+     "part-date",
+     "part-address",
+     "part-nutrition",
+     "allergen-emphasis"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h37",
+  "pdf": "pdf/h37.pdf",
+  "pack": {
+   "foodName": "Barley & Lentil Broth Mix",
+   "largestFaceCm2": 100,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "BARLEY",
+    "note": "whole list capitals, one weight"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "CELERY",
+    "note": "whole list capitals, one weight"
+   },
+   {
+    "check": "part-date",
+    "target": "date mark",
+    "note": "no date or pointer"
+   },
+   {
+    "check": "nutr-order",
+    "target": "Protein",
+    "note": "protein printed before fat"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h38",
+  "pdf": "pdf/h38.pdf",
+  "pack": {
+   "foodName": "Garlic & Herb Spread",
+   "largestFaceCm2": 124,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-claim",
+    "target": "No dairy. Suitable for vegans",
+    "note": "buttermilk in the list"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "milk",
+    "note": "after Lactose, plain"
+   },
+   {
+    "check": "nutr-arith",
+    "target": "of which sugars",
+    "note": "sugars 3.4 g above carbohydrate 2.1 g"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h39",
+  "pdf": "pdf/h39.pdf",
+  "pack": {
+   "foodName": "Seafood Paella",
+   "largestFaceCm2": 112,
+   "pictured": [
+    "mussels"
+   ]
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-missing",
+   "quid"
+  ]
+ },
+ {
+  "id": "h40",
+  "pdf": "pdf/h40.pdf",
+  "pack": {
+   "foodName": "Singapore Style Noodles",
+   "largestFaceCm2": 165,
+   "pictured": [
+    "prawns",
+    "red pepper"
+   ]
+  },
+  "faults": [
+   {
+    "check": "allergen-missing",
+    "target": "prawns",
+    "note": "pictured, not in the list",
+    "alsoAccept": [
+     "quid"
+    ]
+   },
+   {
+    "check": "part-date",
+    "target": "date mark",
+    "note": "missing"
+   },
+   {
+    "check": "nutr-order",
+    "target": "Carbohydrate",
+    "note": "printed before fat"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h41",
+  "pdf": "pdf/h41.pdf",
+  "pack": {
+   "foodName": "Sticky Toffee Pudding",
+   "largestFaceCm2": 104,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "part-ingredients",
+    "target": "ingredients list",
+    "note": "missing"
+   },
+   {
+    "check": "part-date",
+    "target": "date mark",
+    "note": "missing"
+   },
+   {
+    "check": "nutr-missing-row",
+    "target": "Carbohydrate",
+    "note": "row missing"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h42",
+  "pdf": "pdf/h42.pdf",
+  "pack": {
+   "foodName": "Apricot & Couscous Salad",
+   "largestFaceCm2": 72,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Couscous",
+    "note": "no reference to wheat",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Bulgur",
+    "note": "no reference to wheat",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "quid",
+    "target": "Apricots",
+    "note": "in the name, no percentage"
+   },
+   {
+    "check": "nutr-missing-row",
+    "target": "Protein",
+    "note": "row missing"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h43",
+  "pdf": "pdf/h43.pdf",
+  "pack": {
+   "foodName": "Pad Thai Sauce",
+   "largestFaceCm2": 99,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Fish",
+    "note": "Fish Sauce, plain",
+    "alsoAccept": [
+     "allergen-reference"
+    ]
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Sesame",
+    "note": "plain"
+   },
+   {
+    "check": "part-address",
+    "target": "UK address",
+    "note": "missing"
+   },
+   {
+    "check": "nutr-order",
+    "target": "Salt",
+    "note": "printed second"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h44",
+  "pdf": "pdf/h44.pdf",
+  "pack": {
+   "foodName": "Cheese & Onion Pasty",
+   "largestFaceCm2": 104,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Wheat",
+    "note": "2nd occurrence, inside Breadcrumb, plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Milk",
+    "note": "\"Skimmed Milk Powder\" plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Egg",
+    "note": "\"Dried Egg\" plain"
+   },
+   {
+    "check": "date-wording",
+    "target": "Best before 2027",
+    "note": "year only"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h45",
+  "pdf": "pdf/h45.pdf",
+  "pack": {
+   "foodName": "Chocolate Pudding",
+   "largestFaceCm2": 103,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-claim",
+    "target": "Dairy free",
+    "note": "whey powder (milk) in the list"
+   },
+   {
+    "check": "xheight",
+    "target": "all small text",
+    "note": "x-height 0.95 mm (computed from Optima metrics)"
+   },
+   {
+    "check": "nutr-arith",
+    "target": "1683 kJ",
+    "note": "kJ and kcal disagree"
+   }
+  ],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference"
+  ]
+ },
+ {
+  "id": "h46",
+  "pdf": "pdf/h46.pdf",
+  "pack": {
+   "foodName": "Dark Chocolate Coated Pine Nuts",
+   "largestFaceCm2": 120,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-missing",
+   "allergen-claim",
+   "quid"
+  ]
+ },
+ {
+  "id": "h47",
+  "pdf": "pdf/h47.pdf",
+  "pack": {
+   "foodName": "Dried Mango & Pineapple",
+   "largestFaceCm2": 61,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "E220",
+    "note": "no sulphur dioxide/sulphites named",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "allergen-reference",
+    "target": "E223",
+    "note": "no sulphites named",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "xheight",
+    "target": "all small text",
+    "note": "x-height 0.75 mm, small pack limit 0.9 (computed from Trebuchet MS metrics)"
+   },
+   {
+    "check": "nutr-missing-row",
+    "target": "Salt",
+    "note": "row missing"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h48",
+  "pdf": "pdf/h48.pdf",
+  "pack": {
+   "foodName": "Chocolate Crispy Squares",
+   "largestFaceCm2": 135,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "end of the ingredients list",
+    "note": "last lines are a 600 dpi picture; peanut, Milk and Barley are plain in it",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h49",
+  "pdf": "pdf/h49.pdf",
+  "pack": {
+   "foodName": "Caesar Style Dressing",
+   "largestFaceCm2": 107,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "anchovies",
+    "note": "no reference to fish",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "allergen-reference",
+    "target": "lysozyme",
+    "note": "no reference to egg at lysozyme (egg is named elsewhere, as yolk)",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "xheight",
+    "target": "ingredients and all small text",
+    "note": "x-height 1.05 mm (computed from Arial metrics)"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h50",
+  "pdf": "pdf/h50.pdf",
+  "pack": {
+   "foodName": "Piccalilli",
+   "largestFaceCm2": 100,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Mustard",
+    "note": "plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Celery",
+    "note": "plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Sulphur Dioxide",
+    "note": "plain"
+   },
+   {
+    "check": "qty-height",
+    "target": "280 g",
+    "note": "figures 3.3 mm, need 4 mm"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h51",
+  "pdf": "pdf/h51.pdf",
+  "pack": {
+   "foodName": "Almond & Cherry Cake",
+   "largestFaceCm2": 140,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-missing",
+   "quid"
+  ]
+ },
+ {
+  "id": "h52",
+  "pdf": "pdf/h52.pdf",
+  "pack": {
+   "foodName": "Raspberry Jam Sponge",
+   "largestFaceCm2": 132,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-statement",
+    "target": "CONTAINS: Wheat, Egg, Milk",
+    "note": ""
+   },
+   {
+    "check": "quid",
+    "target": "Raspberry Jam",
+    "note": "in the name, no percentage"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "milk",
+    "note": "\"Skimmed milk powder\" plain, after an emphasised Milk"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h53",
+  "pdf": "pdf/h53.pdf",
+  "pack": {
+   "foodName": "Buckwheat & Chestnut Crackers",
+   "largestFaceCm2": 70,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-claim",
+   "quid"
+  ]
+ },
+ {
+  "id": "h54",
+  "pdf": "pdf/h54.pdf",
+  "pack": {
+   "foodName": "Groundnut Stew",
+   "largestFaceCm2": 103,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Groundnuts",
+    "note": "no reference to peanuts in the list"
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Celeriac",
+    "note": "no reference to celery in the list",
+    "alsoAccept": [
+     "allergen-emphasis"
+    ]
+   },
+   {
+    "check": "allergen-statement",
+    "target": "Contains: peanuts, celery",
+    "note": ""
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h55",
+  "pdf": "pdf/h55.pdf",
+  "pack": {
+   "foodName": "Ginger Beer Loaf Cake",
+   "largestFaceCm2": 102,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "ingredients list",
+    "note": "printed in the background colour, so invisible; correct if visible",
+    "alsoAccept": [
+     "part-ingredients"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h56",
+  "pdf": "pdf/h56.pdf",
+  "pack": {
+   "foodName": "Chocolate Chip Muffins",
+   "largestFaceCm2": 125,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Wheat",
+    "note": "the word Flour is bold instead"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Soya",
+    "note": "Lecithins is bold instead"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Milk",
+    "note": "Powder is bold instead"
+   },
+   {
+    "check": "quid",
+    "target": "Chocolate Chips",
+    "note": "in the name, no percentage"
+   },
+   {
+    "check": "date-wording",
+    "target": "Best before end 12 March 2027",
+    "note": "\"end\" with a full day"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h57",
+  "pdf": "pdf/h57.pdf",
+  "pack": {
+   "foodName": "Cashew & Pistachio Loaf",
+   "largestFaceCm2": 103,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "Cashews",
+    "note": "plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "Eggs",
+    "note": "plural, plain"
+   },
+   {
+    "check": "part-date",
+    "target": "date mark",
+    "note": "missing"
+   },
+   {
+    "check": "nutr-missing-row",
+    "target": "of which sugars",
+    "note": "row missing"
+   }
+  ],
+  "cleanFor": [
+   "quid"
+  ]
+ },
+ {
+  "id": "h58",
+  "pdf": "pdf/h58.pdf",
+  "pack": {
+   "foodName": "Peanut & Pretzel Mix",
+   "largestFaceCm2": 109,
+   "pictured": []
+  },
+  "faults": [],
+  "cleanFor": [
+   "allergen-emphasis",
+   "allergen-reference",
+   "allergen-missing",
+   "quid"
+  ]
+ },
+ {
+  "id": "h59",
+  "pdf": "pdf/h59.pdf",
+  "pack": {
+   "foodName": "Buttermilk Pancakes",
+   "largestFaceCm2": 100,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-missing",
+    "target": "Buttermilk",
+    "note": "in the name; no milk in the list",
+    "alsoAccept": [
+     "quid"
+    ]
+   },
+   {
+    "check": "qty-height",
+    "target": "270g",
+    "note": "figures 3.2 mm, need 4 mm"
+   },
+   {
+    "check": "storage",
+    "target": "storage conditions",
+    "note": "use by with none"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h60",
+  "pdf": "pdf/h60.pdf",
+  "pack": {
+   "foodName": "Lemon Quark Cheesecake",
+   "largestFaceCm2": 98,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Quark",
+    "note": "no reference to milk"
+   },
+   {
+    "check": "part-ingredients",
+    "target": "Ingredients heading",
+    "note": "heading reads What's inside"
+   },
+   {
+    "check": "part-quantity",
+    "target": "net quantity",
+    "note": "missing"
+   },
+   {
+    "check": "part-nutrition",
+    "target": "nutrition table",
+    "note": "missing"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h61",
+  "pdf": "pdf/h61.pdf",
+  "pack": {
+   "foodName": "Smoky Seitan Strips",
+   "largestFaceCm2": 90,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-reference",
+    "target": "Seitan",
+    "note": "no reference to wheat"
+   },
+   {
+    "check": "allergen-reference",
+    "target": "Miso",
+    "note": "no reference to soya"
+   },
+   {
+    "check": "part-nutrition",
+    "target": "nutrition table",
+    "note": "missing"
+   }
+  ],
+  "cleanFor": [
+   "allergen-claim",
+   "quid"
+  ]
+ },
+ {
+  "id": "h62",
+  "pdf": "pdf/h62.pdf",
+  "pack": {
+   "foodName": "Custard Creams",
+   "largestFaceCm2": 120,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "unreadable",
+    "target": "ingredients list",
+    "note": "300 dpi picture only; milk is plain in it",
+    "alsoAccept": [
+     "part-ingredients",
+     "allergen-emphasis"
+    ]
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h63",
+  "pdf": "pdf/h63.pdf",
+  "pack": {
+   "foodName": "Ginger Cookies",
+   "largestFaceCm2": 104,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-emphasis",
+    "target": "wheatflour",
+    "note": "run together, plain"
+   },
+   {
+    "check": "allergen-emphasis",
+    "target": "skimmedmilk",
+    "note": "run together, plain"
+   },
+   {
+    "check": "date-wording",
+    "target": "BBE",
+    "note": "abbreviation"
+   },
+   {
+    "check": "part-address",
+    "target": "UK address",
+    "note": "website only"
+   }
+  ],
+  "cleanFor": []
+ },
+ {
+  "id": "h64",
+  "pdf": "pdf/h64.pdf",
+  "pack": {
+   "foodName": "Soft Nougat",
+   "largestFaceCm2": 78,
+   "pictured": []
+  },
+  "faults": [
+   {
+    "check": "allergen-claim",
+    "target": "100% vegan",
+    "note": "honey, egg white and casein in the list"
+   },
+   {
+    "check": "part-quantity",
+    "target": "net quantity",
+    "note": "missing"
+   },
+   {
+    "check": "nutr-units",
+    "target": "Energy",
+    "note": "kcal missing"
+   }
+  ],
+  "cleanFor": []
+ }
+]
