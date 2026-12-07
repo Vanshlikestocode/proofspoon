@@ -1,4 +1,4 @@
-# Label checker
+# Proofspoon
 
 Finds likely mistakes on UK food labels before they're printed. Drop in a PDF of the artwork and see problems pinned to the spot, each with the rule it comes from.
 
