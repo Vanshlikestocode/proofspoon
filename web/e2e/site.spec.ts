@@ -33,7 +33,7 @@ for (const [name, say] of [["Granola", /4 problems found/], ["Beetroot dip", /pr
   await page.getByRole("button", { name: new RegExp(`^${name}`) }).click();
   await expect(verdict(page)).toHaveText(say, { timeout: 30_000 });
   await expect(verdict(page)).toBeFocused();
-  await expect(page.getByText("A competent person must still review this label.")).toBeVisible();
+  await expect(page.getByText("A competent person must still review this label.", { exact: true })).toBeVisible();
   await expect(page.getByText(/stay legally responsible/).first()).toBeVisible();
   await fits(page); await audit(page);
 });

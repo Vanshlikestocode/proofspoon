@@ -3,7 +3,7 @@ import { Checker } from "@/components/Checker";
 import { Looks } from "@/components/Looks";
 import CountUp from "@/components/vendor/CountUp";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/vendor/accordion";
-import { BLIND } from "@/lib/scores";
+import { BLIND, FIRST } from "@/lib/scores";
 
 const LIMITS: [string, string][] = [
   ["Can it tell me a label is fine?", "No. The best it can say is that these checks found nothing. It can miss things, so a competent person must review every label, and you stay legally responsible for it."],
@@ -26,7 +26,7 @@ export default function Home() {
           <p className="text-[clamp(6rem,17vw,13rem)] font-bold leading-[0.8] tracking-tighter" aria-hidden="true"><CountUp from={BLIND.allergens.n} to={BLIND.allergens.silent} duration={1.2} /><span className="text-[0.4em] tracking-normal"> of {BLIND.allergens.n}</span></p>
           <div>
             <h2 id="misses" className="text-[clamp(1.8rem,3.4vw,2.8rem)]">Allergen faults it missed in our last test</h2>
-            <p className="mt-4 max-w-[55ch] text-lg">{BLIND.allergens.silent} of {BLIND.allergens.n}, on {BLIND.labels} made-up labels it hadn&rsquo;t seen. A missed allergen can kill someone, so we publish the misses for every check. Treat this as a second pair of eyes.</p>
+            <p className="mt-4 max-w-[55ch] text-lg">{BLIND.allergens.silent} of {BLIND.allergens.n}, on {BLIND.labels} made-up labels it hadn&rsquo;t seen. The test before that, it missed {FIRST.allergens.silent} of {FIRST.allergens.n}, and real labels are messier. A missed allergen can kill someone, so we publish the misses for every check. Treat this as a second pair of eyes.</p>
             <Link className="mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href="/miss-rates">See every miss rate</Link>
           </div>
         </div>

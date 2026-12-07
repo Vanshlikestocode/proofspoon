@@ -1,0 +1,137 @@
+{
+ "set": "heldout2",
+ "date": "2026-12-07",
+ "labels": 70,
+ "by": {
+  "allergen-emphasis": {
+   "n": 34,
+   "caught": 33,
+   "couldnt": 1,
+   "silent": 0
+  },
+  "qty-height": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-ingredients": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "nutr-missing-row": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "nutr-arith": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "allergen-reference": {
+   "n": 29,
+   "caught": 27,
+   "couldnt": 2,
+   "silent": 0
+  },
+  "unreadable": {
+   "n": 9,
+   "caught": 4,
+   "couldnt": 5,
+   "silent": 0
+  },
+  "nutr-order": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-address": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "date-wording": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "storage": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "allergen-claim": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-date": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-quantity": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "part-nutrition": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "allergen-missing": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "quid": {
+   "n": 6,
+   "caught": 1,
+   "couldnt": 0,
+   "silent": 5
+  },
+  "nutr-units": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "xheight": {
+   "n": 5,
+   "caught": 5,
+   "couldnt": 0,
+   "silent": 0
+  },
+  "allergen-statement": {
+   "n": 5,
+   "caught": 4,
+   "couldnt": 0,
+   "silent": 1
+  }
+ },
+ "clean": 16,
+ "cleanAlarmed": 1,
+ "falseAlarms": 6,
+ "alarmBy": {
+  "allergen-emphasis": 2,
+  "allergen-missing": 1,
+  "unreadable": 1,
+  "allergen-reference": 1,
+  "part-nutrition": 1
+ }
+}

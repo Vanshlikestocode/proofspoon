@@ -88,7 +88,7 @@ export function Checker() {
                 )}
               </div>
               <figure className="min-w-0">
-                <Proof src="/samples/granola.webp" page={0} width={demo.width} height={demo.height} findings={demo.findings} alt="A granola label from our made-up brand, Hobbin & Fell, with numbered pins on four problems" />
+                <Proof src="/samples/granola.webp" page={0} width={demo.width} height={demo.height} findings={demo.findings.filter((f) => f.status === "problem")} alt="A granola label from our made-up brand, Hobbin & Fell, with numbered pins on four problems" />
                 <figcaption className="mx-[18px] mt-3 rounded-md bg-surface px-4 py-3">
                   <ol className="space-y-1 text-sm">{demo.findings.filter((f) => f.status === "problem").map((f, i) => <li key={i} className="flex gap-2"><span className="w-4 font-bold text-mark">{i + 1}</span>{f.title}</li>)}</ol>
                 </figcaption>
