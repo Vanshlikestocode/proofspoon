@@ -1,5 +1,11 @@
 # Proofspoon
 
+**[Try it live](https://proofspoon.vercel.app)**: no sign-up needed.
+
+[![Proofspoon home page](docs/images/home.jpg)](https://proofspoon.vercel.app)
+
+![Proofspoon in use](docs/images/in-use.jpg)
+
 Finds likely mistakes on UK food labels before they're printed. Drop in a PDF of the artwork and see problems pinned to the spot, each with the rule it comes from.
 
 - **Private.** The PDF is read in the browser and never uploaded. No accounts, tracking or keys.
